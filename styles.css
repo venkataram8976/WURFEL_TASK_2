@@ -224,7 +224,7 @@ a {
 }
 
 .intro-main-img {
-  height: 360px;
+  height: auto;
   overflow: hidden;
   border-radius: 2px;
 }
