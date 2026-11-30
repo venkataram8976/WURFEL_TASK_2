@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Würfel Mansion™ | Würfel Amoré — Bespoke Kitchens & Wardrobes</title>
+
+  <!-- Google Fonts: Montserrat (Light 300 primary + weights for hierarchy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Würfel Mansion Home">
+        <!-- Custom SVG matching the provided Würfel Mansion™ logo -->
+        <svg viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Würfel Mansion™">
+          <text x="0" y="56" fill="#18201a" font-family="Montserrat, sans-serif" font-weight="600" font-size="58" letter-spacing="-1">Würfel</text>
+          <g transform="translate(215, 6)">
+            <text x="0" y="0" fill="#18201a" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="1.2" transform="rotate(90)">Mansion</text>
+          </g>
+          <text x="225" y="16" fill="#18201a" font-family="Montserrat, sans-serif" font-weight="400" font-size="11">TM</text>
+        </svg>
+      </a>
+
+      <nav class="header-actions">
+        <a href="#private-tour" class="btn btn-dark btn-sm">Enquire now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="hero-media">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80"
+        alt="Würfel Mansion grand dark architectural entrance and butterfly chandelier"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content reveal">
+      <h1 class="hero-title">
+        SOME THINGS<br />
+        ARE MEANT TO BE<br />
+        <strong>EXPERIENCED.</strong>
+      </h1>
+      <p class="hero-subtitle">
+        An extraordinary world of design, craftsmanship and considered living.
+      </p>
+      <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: DIFFERENTLY ================= -->
+  <section class="section section-intro">
+    <div class="container grid-2col align-center">
+      <div class="text-block reveal">
+        <h2 class="section-heading">
+          FOR THOSE WHO SEE<br />
+          THINGS <strong>DIFFERENTLY.</strong>
+        </h2>
+        <p class="lead-copy">
+          There are spaces we admire. And then there are spaces that stay with us.
+        </p>
+        <p>
+          Born from a desire to create something truly extraordinary, Würfel Amoré brings
+          together rare materials, thoughtful craftsmanship and an entirely new expression
+          of kitchens and wardrobes.
+        </p>
+        <p>
+          A world where every detail has a purpose. Every material has a story. And every
+          creation feels deeply personal.
+        </p>
+        <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
+      </div>
+
+      <div class="intro-gallery reveal">
+        <div class="intro-main-img">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+            alt="Curved illuminated staircase and grand chandelier at Würfel Mansion"
+          />
+        </div>
+        <div class="intro-sub-row">
+          <div class="intro-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80"
+              alt="Minimalist luxury walk-in corridor"
+            />
+          </div>
+          <div class="intro-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80"
+              alt="Dark wood and stone kitchen island"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: CRAFTED WITH LOVE (Bodacious-style interactive panels) ================= -->
+  <section class="section section-crafted">
+    <div class="container">
+      <div class="crafted-header reveal">
+        <h2 class="section-heading">
+          CRAFTED WITH LOVE, FOR THOSE WHO SEEK<br />
+          THE EXCEPTIONAL.
+        </h2>
+        <p>
+          The Amoré Collection is an exploration of what happens when design moves beyond convention.
+        </p>
+        <p>
+          From expressive forms to extraordinary materials, each creation is an individual
+          interpretation of beauty, craftsmanship and the way we live.
+        </p>
+        <p>Designed to become a part of your story.</p>
+      </div>
+
+      <!-- Interactive Expandable Panels (Inspired by bodaciouskitchen.com) -->
+      <div class="interactive-panels reveal" id="interactivePanels">
+        <article class="panel active" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80"
+            alt="Sculpted white relief kitchen island"
+          />
+          <div class="panel-overlay">
+            <span class="panel-tag">01 / SCULPTED</span>
+            <h3>KATHA ISLAND</h3>
+            <p>Hand-carved botanical relief paired with warm recessed lighting.</p>
+          </div>
+        </article>
+
+        <article class="panel" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
+            alt="Carved timber pocket doors and warm pantry"
+          />
+          <div class="panel-overlay">
+            <span class="panel-tag">02 / BESPOKE TIMBER</span>
+            <h3>FINISHES</h3>
+            <p>Artisanal carved teak doors concealing precision modular storage.</p>
+          </div>
+        </article>
+
+        <article class="panel" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+            alt="Dark veined marble and matte black cabinetry"
+          />
+          <div class="panel-overlay">
+            <span class="panel-tag">03 / ARCHITECTURAL</span>
+            <h3>GALLERY</h3>
+            <p>Fluted marble, smoked glass, and integrated European appliances.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mobile-cta mt-24">
+        <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: MATERIALS ================= -->
+  <section class="section section-materials">
+    <div class="container grid-2col align-center">
+      <div class="text-block reveal">
+        <h2 class="section-heading">
+          EVERY MATERIAL HAS<br />
+          A STORY TO TELL.
+        </h2>
+        <p>
+          Some stories are told through form. Others through texture, craftsmanship
+          and the smallest of details.
+        </p>
+        <p>
+          At Würfel Amoré, materials are more than finishes. They are expressions of
+          individuality, brought together with an appreciation for the extraordinary.
+        </p>
+
+        <!-- Interactive Material Selector Pills -->
+        <div class="material-pills" role="tablist" aria-label="Material Finishes">
+          <button class="pill active" data-material="Emerald Quartzite — Natural Veined Stone" role="tab" aria-selected="true">
+            Emerald Stone
+          </button>
+          <button class="pill" data-material="Smoked European Oak — Brushed Veneer" role="tab" aria-selected="false">
+            Smoked Oak
+          </button>
+          <button class="pill" data-material="Aged Brushed Brass — Hand-Finished Metal" role="tab" aria-selected="false">
+            Brushed Brass
+          </button>
+          <button class="pill" data-material="Fluted Smoked Glass & Tactile Bouclé" role="tab" aria-selected="false">
+            Fluted Glass
+          </button>
+        </div>
+        <p class="material-caption" id="materialCaption">
+          Emerald Quartzite — Natural Veined Stone
+        </p>
+      </div>
+
+      <div class="material-showcase reveal">
+        <img
+          src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1200&q=80"
+          alt="Curated stone, timber, brass and textile finishes"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: GLOBAL RECOGNITION (Interactive Drag Comparison) ================= -->
+  <section class="section section-awards">
+    <div class="container grid-2col align-center">
+      <!-- Interactive Drag Showcase -->
+      <div class="award-compare reveal" id="awardCompare">
+        <div class="compare-layer compare-right">
+          <img
+            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80"
+            alt="DNA Paris Design Award 2025 Trophy Showcase"
+          />
+          <span class="award-badge award-badge-right">DNA Paris 2025</span>
+        </div>
+
+        <div class="compare-layer compare-left" id="compareOverlay">
+          <img
+            src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=80"
+            alt="Good Design Award 2025 Showcase"
+          />
+          <span class="award-badge award-badge-left">Good Design 2025</span>
+        </div>
+
+        <div class="compare-divider" id="compareDivider">
+          <button type="button" class="drag-handle" aria-label="Drag to compare awards">
+            Drag
+          </button>
+        </div>
+      </div>
+
+      <div class="text-block reveal">
+        <h2 class="section-heading">GLOBAL RECOGNITION</h2>
+        <p>
+          The only Indian Modular Kitchen brand to be honoured by two of the world’s
+          most prestigious design awards.
+        </p>
+
+        <ul class="awards-list">
+          <li>
+            <span>Winner of</span>
+            <strong>Good Design Award 2025</strong>
+          </li>
+          <li>
+            <strong>DNA Paris Design Award 2025</strong>
+            <span>Product Design - Katha</span>
+          </li>
+        </ul>
+
+        <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: INVITATION ================= -->
+  <section class="section section-invitation">
+    <div class="container grid-2col align-center">
+      <div class="text-block reveal">
+        <h2 class="section-heading">
+          AN INVITATION TO EXPERIENCE<br />
+          THE EXTRAORDINARY.
+        </h2>
+        <p>Würfel Amoré was never imagined as an ordinary showroom.</p>
+        <p>
+          It is a thoughtfully curated residential experience, where architecture,
+          design, craftsmanship and hospitality come together.
+        </p>
+        <p>
+          A place to explore at your own pace. To discover the unexpected. To imagine
+          what your own space could become.
+        </p>
+      </div>
+
+      <div class="invitation-media reveal">
+        <img
+          src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
+          alt="Double-height luxury dining and kitchen pavilion"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7: CLIENTELE ================= -->
+  <section class="section section-clientele">
+    <div class="container">
+      <h2 class="section-heading clientele-heading reveal">
+        <span class="underline-short">OUR</span> ESTEEMED CLIENTELE
+      </h2>
+
+      <div class="clientele-grid reveal">
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Ritesh and Genelia Deshmukh" />
+          </div>
+          <h3>Ritesh &amp; Genelia Deshmukh</h3>
+          <p>Actor</p>
+        </article>
+
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80" alt="Sai Pallavi" />
+          </div>
+          <h3>Sai Pallavi</h3>
+          <p>Actor</p>
+        </article>
+
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" alt="Sonakshi Sinha" />
+          </div>
+          <h3>Sonakshi Sinha</h3>
+          <p>Actor</p>
+        </article>
+
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="Sanya Malhotra" />
+          </div>
+          <h3>Sanya Malhotra</h3>
+          <p>Actor</p>
+        </article>
+
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80" alt="Shilpa Shetty" />
+          </div>
+          <h3>Shilpa Shetty</h3>
+          <p>Actor</p>
+        </article>
+
+        <article class="client-card">
+          <div class="client-photo">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Anurag Basu" />
+          </div>
+          <h3>Anurag Basu</h3>
+          <p>Director and Screenwriter</p>
+        </article>
+      </div>
+
+      <p class="and-more reveal">and more...</p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 8: PRIVATE TOUR FORM ================= -->
+  <footer class="section section-form" id="private-tour">
+    <div class="container">
+      <div class="form-intro reveal">
+        <h2 class="section-heading">
+          <span class="overline-short">SOME</span> EXPERIENCES ARE<br />
+          WORTH MAKING TIME FOR.
+        </h2>
+        <p>
+          We invite you to discover Würfel Amoré through a private, thoughtfully curated viewing.
+        </p>
+        <p>
+          Share your details, and our team will personally assist you in arranging your visit.
+        </p>
+      </div>
+
+      <form class="tour-form reveal" id="tourForm" novalidate>
+        <div class="form-grid">
+          <div class="form-col">
+            <input type="text" name="name" placeholder="Name" required />
+            <input type="tel" name="mobile" placeholder="Mobile Number" required />
+            <input type="email" name="email" placeholder="Email ID" required />
+          </div>
+
+          <div class="form-col">
+            <select name="interest" required>
+              <option value="" disabled selected>What are you looking for?</option>
+              <option value="Modular Kitchen">Bespoke Modular Kitchen</option>
+              <option value="Wardrobes">Luxury Wardrobes &amp; Walk-in Closets</option>
+              <option value="Full Residence">Complete Residence Interior</option>
+            </select>
+
+            <select name="budget" required>
+              <option value="" disabled selected>Budget</option>
+              <option value="25L - 50L">₹25 Lakhs – ₹50 Lakhs</option>
+              <option value="50L - 1Cr">₹50 Lakhs – ₹1 Crore</option>
+              <option value="1Cr+">₹1 Crore &amp; Above</option>
+            </select>
+
+            <button type="submit" class="btn btn-dark btn-submit">
+              REQUEST A PRIVATE TOUR
+            </button>
+          </div>
+        </div>
+
+        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+      </form>
+
+      <p class="footer-note">By appointment only &middot; Würfel Amoré, New Delhi</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
