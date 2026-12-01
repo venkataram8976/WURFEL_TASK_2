@@ -119,7 +119,7 @@ a {
 }
 
 .header-inner {
-  height: 76px;
+  height: 84px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -132,7 +132,7 @@ a {
 }
 
 .brand-logo img {
-  height: 34px;
+  height: 56px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -698,11 +698,11 @@ a {
   }
 
   .header-inner {
-    height: 66px;
+    height: 70px;
   }
 
   .brand-logo img {
-    height: 26px;
+    height: 42px;
     width: auto;
   }
 
