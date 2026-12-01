@@ -187,24 +187,27 @@
   <!-- ================= SECTION 5: GLOBAL RECOGNITION ================= -->
   <section class="section section-awards">
     <div class="container">
-      <!-- Top: Side-by-Side Awards with Draggable Center Divider -->
+      <!-- Top: Full-Width Layered Drag Showcase -->
       <div class="awards-stage reveal" id="awardsStage">
-        <div class="award-side award-side-left">
-          <img
-            src="assets/Wurfel_Global_award_winner.jpg"
-            alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
-          />
-        </div>
-
-        <div class="award-side award-side-right">
+        <!-- Back Image (Revealed as you drag left) -->
+        <div class="award-layer award-layer-back">
           <img
             src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
             alt="Würfel Best Modular Kitchen Brand Awards"
           />
         </div>
 
+        <!-- Front Image (Revealed as you drag right) -->
+        <div class="award-layer award-layer-front" id="awardFrontLayer">
+          <img
+            src="assets/Wurfel_Global_award_winner.jpg"
+            alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
+          />
+        </div>
+
+        <!-- Draggable Center Line + Handle -->
         <div class="awards-divider" id="awardsDivider">
-          <button type="button" class="drag-handle" aria-label="Drag left or right to resize awards">
+          <button type="button" class="drag-handle" aria-label="Drag left or right to compare awards">
             Drag
           </button>
         </div>
@@ -219,23 +222,23 @@
             world’s most prestigious design awards.
           </p>
 
-          <ul class="awards-list awards-bottom-right">
-          <li>
-            <span>Winner of</span>
-            <strong>Good Design Award 2025</strong>
-          </li>
-          <li>
-            <strong>DNA Paris Design Award 2025</strong>
-            <span>Product Design - Katha</span>
-          </li>
-        </ul>
-          
+          <ul class="awards-list">
+            <li>
+              <span>Winner of</span>
+              <strong>Good Design Award 2025</strong>
+            </li>
+            <li>
+              <strong>DNA Paris Design Award 2025</strong>
+              <span>Product Design - Katha</span>
+            </li>
+          </ul>
+
           <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
         </div>
       </div>
     </div>
   </section>
-
+  
   <!-- ================= SECTION 6: INVITATION ================= -->
   <section class="section section-invitation">
     <div class="container grid-2col align-center">
