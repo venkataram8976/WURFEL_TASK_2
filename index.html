@@ -187,57 +187,50 @@
   <!-- ================= SECTION 5: GLOBAL RECOGNITION ================= -->
   <section class="section section-awards">
     <div class="container">
+      <!-- Top: Side-by-Side Awards with Draggable Center Divider -->
       <div class="awards-stage reveal" id="awardsStage">
-        <!-- Left 50%: Layered Award Wipe Area -->
-        <div class="awards-wipe-area">
-          <!-- Revealed as you drag left -->
-          <div class="award-layer award-layer-back">
-            <img
-              src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
-              alt="Würfel Best Modular Kitchen Brand Awards"
-            />
-          </div>
-
-          <!-- Default visible layer (Global Recognition Awards) -->
-          <div class="award-layer award-layer-front" id="awardFrontLayer">
-            <img
-              src="assets/Wurfel_Global_award_winner.jpg"
-              alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
-            />
-          </div>
+        <div class="award-side award-side-left">
+          <img
+            src="assets/Wurfel_Global_award_winner.jpg"
+            alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
+          />
         </div>
 
-        <!-- Draggable Vertical Line + Handle -->
+        <div class="award-side award-side-right">
+          <img
+            src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
+            alt="Würfel Best Modular Kitchen Brand Awards"
+          />
+        </div>
+
         <div class="awards-divider" id="awardsDivider">
-          <button type="button" class="drag-handle" aria-label="Drag left to compare awards">
+          <button type="button" class="drag-handle" aria-label="Drag left or right to resize awards">
             Drag
           </button>
         </div>
+      </div>
 
-        <!-- Right 50%: Global Recognition Copy -->
-        <div class="awards-copy">
+      <!-- Bottom: Text Below the Photos -->
+      <div class="awards-bottom-info reveal">
+        <div class="awards-bottom-left">
           <h2 class="section-heading">GLOBAL RECOGNITION</h2>
           <p>
             The only Indian Modular Kitchen brand to be honoured by two of the
             world’s most prestigious design awards.
           </p>
-
-          <ul class="awards-list">
-            <li>
-              <span>Winner of</span>
-              <strong>Good Design Award 2025</strong>
-            </li>
-            <li>
-              <strong>DNA Paris Design Award 2025</strong>
-              <span>Product Design - Katha</span>
-            </li>
-          </ul>
+          <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
         </div>
-      </div>
 
-      <!-- Bottom-Left CTA Button -->
-      <div class="awards-cta reveal">
-        <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
+        <ul class="awards-list awards-bottom-right">
+          <li>
+            <span>Winner of</span>
+            <strong>Good Design Award 2025</strong>
+          </li>
+          <li>
+            <strong>DNA Paris Design Award 2025</strong>
+            <span>Product Design - Katha</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
