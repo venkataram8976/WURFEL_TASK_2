@@ -103,4 +103,38 @@ document.addEventListener("DOMContentLoaded", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  /* ---------------------------------------------------------
+     5. KEEP HERO VIDEO PLAYING ACROSS RESPONSIVE RESIZES
+     --------------------------------------------------------- */
+  const heroVideos = document.querySelectorAll(".hero-video");
+
+  const syncHeroVideos = () => {
+    heroVideos.forEach((video) => {
+      const isVisible = window.getComputedStyle(video).display !== "none";
+
+      if (isVisible) {
+        video.muted = true; // Required by browsers before calling .play()
+        video.setAttribute("playsinline", "");
+        if (video.paused) {
+          const playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // Ignore browser autoplay block if user hasn't interacted yet
+            });
+          }
+        }
+      } else {
+        video.pause();
+      }
+    });
+  };
+
+  if (heroVideos.length > 0) {
+    syncHeroVideos();
+    window.addEventListener("resize", syncHeroVideos);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncHeroVideos();
+    });
+  }
 });
