@@ -350,17 +350,19 @@ a {
   cursor: pointer;
 }
 
+/* Default state: strongly zoomed in */
 .material-showcase img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1); /* Starts slightly zoomed in */
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.2);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hover state: smoothly zooms out to normal */
 .material-showcase:hover img {
-  transform: scale(1); /* Smoothly zooms out on hover */
+  transform: scale(1);
 }
 
 /* =========================================================
