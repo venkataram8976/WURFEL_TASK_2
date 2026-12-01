@@ -30,53 +30,35 @@ function initReveal() {
 
 function initHeroVideo() {
   const video = document.getElementById("heroVideo");
+
   if (!video) return;
 
-  let resizeTimer = null;
+  const mobile = window.matchMedia("(max-width: 768px)");
 
-  const playVideo = () => {
-    video.defaultMuted = true;
+  function updateVideo() {
+    const source = mobile.matches
+      ? "assets/mobile-video.mp4"
+      : "assets/desktop-video.mp4";
+
     video.muted = true;
-    video.playsInline = true;
-    if (video.paused) {
-      video.play().catch(() => {});
-    }
-  };
 
-  const syncSource = () => {
-    const isMobile = window.innerWidth <= 768;
-    const targetSrc = isMobile ? video.dataset.mobile : video.dataset.desktop;
-    const currentSrc = video.getAttribute("src");
-
-    if (targetSrc && currentSrc !== targetSrc) {
-      video.setAttribute("src", targetSrc);
+    if (video.getAttribute("src") !== source) {
+      video.src = source;
       video.load();
     }
 
-    playVideo();
-  };
+    video.play().catch((error) => {
+      console.warn("Video playback failed:", error);
+    });
+  }
+
+  updateVideo();
+
+  mobile.addEventListener("change", updateVideo);
 
   video.addEventListener("error", () => {
-    console.warn("Desktop/Mobile video error for:", video.getAttribute("src"));
+    console.error("Unable to load video:", video.src);
   });
-
-  video.addEventListener("loadedmetadata", playVideo);
-  video.addEventListener("loadeddata", playVideo);
-  video.addEventListener("canplay", playVideo);
-
-  syncSource();
-
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(syncSource, 150);
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) playVideo();
-  });
-
-  window.addEventListener("pointerdown", playVideo, { once: true });
-  window.addEventListener("touchstart", playVideo, { once: true });
 }
 
 function initAwardsSlider() {
