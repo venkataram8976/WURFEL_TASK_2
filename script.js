@@ -35,30 +35,35 @@ function initHeroVideo() {
 
   const mobile = window.matchMedia("(max-width: 768px)");
 
+  function playVideo() {
+    video.muted = true;
+
+    video.play().catch((error) => {
+      console.error("Playback error:", error);
+    });
+  }
+
   function updateVideo() {
     const source = mobile.matches
       ? "assets/mobile-video.mp4"
       : "assets/desktop-video.mp4";
 
-    video.muted = true;
+    video.src = source;
+    video.load();
 
-    if (video.getAttribute("src") !== source) {
-      video.src = source;
-      video.load();
-    }
-
-    video.play().catch((error) => {
-      console.warn("Video playback failed:", error);
-    });
+    console.log("Selected video:", source);
   }
 
-  updateVideo();
+  video.addEventListener("canplay", playVideo);
+
+  video.addEventListener("error", () => {
+    console.error("Video source:", video.src);
+    console.error("Video error:", video.error);
+  });
 
   mobile.addEventListener("change", updateVideo);
 
-  video.addEventListener("error", () => {
-    console.error("Unable to load video:", video.src);
-  });
+  updateVideo();
 }
 
 function initAwardsSlider() {
