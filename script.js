@@ -32,23 +32,24 @@ function initHeroVideo() {
   const video = document.getElementById("heroVideo");
   if (!video) return;
 
-  let activeMode = null;
   let resizeTimer = null;
 
   const playVideo = () => {
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
-    video.play().catch(() => {});
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
   };
 
   const syncSource = () => {
-    const mode = window.innerWidth <= 768 ? "mobile" : "desktop";
-    const nextSrc = mode === "mobile" ? video.dataset.mobile : video.dataset.desktop;
+    const isMobile = window.innerWidth <= 768;
+    const targetSrc = isMobile ? video.dataset.mobile : video.dataset.desktop;
+    const currentSrc = video.getAttribute("src");
 
-    if (activeMode !== mode && nextSrc) {
-      activeMode = mode;
-      video.setAttribute("src", nextSrc);
+    if (targetSrc && currentSrc !== targetSrc) {
+      video.setAttribute("src", targetSrc);
       video.load();
     }
 
@@ -56,9 +57,10 @@ function initHeroVideo() {
   };
 
   video.addEventListener("error", () => {
-    console.warn("Could not load video:", video.getAttribute("src"));
+    console.warn("Desktop/Mobile video error for:", video.getAttribute("src"));
   });
 
+  video.addEventListener("loadedmetadata", playVideo);
   video.addEventListener("loadeddata", playVideo);
   video.addEventListener("canplay", playVideo);
 
