@@ -21,57 +21,37 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-     2. SIDE-BY-SIDE AWARDS DRAG RESIZER
+     2. FULL-WIDTH AWARDS DRAG WIPE SLIDER
      --------------------------------------------------------- */
   const awardsStage = document.getElementById("awardsStage");
   const awardsDivider = document.getElementById("awardsDivider");
-  const leftSide = document.querySelector(".award-side-left");
-  const rightSide = document.querySelector(".award-side-right");
+  const awardFrontLayer = document.getElementById("awardFrontLayer");
 
-  if (awardsStage && awardsDivider) {
+  if (awardsStage && awardsDivider && awardFrontLayer) {
     let isDragging = false;
 
-    const updatePosition = (clientX) => {
+    const updateWipe = (clientX) => {
       const rect = awardsStage.getBoundingClientRect();
       if (!rect.width) return;
 
       let percent = ((clientX - rect.left) / rect.width) * 100;
-      percent = Math.max(15, Math.min(percent, 85));
+      percent = Math.max(3, Math.min(percent, 97));
 
-      awardsStage.style.gridTemplateColumns = `${percent}% ${100 - percent}%`;
+      awardFrontLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
       awardsDivider.style.left = `${percent}%`;
-
-      if (leftSide && rightSide) {
-        if (percent > 56) {
-          leftSide.style.opacity = "1";
-          leftSide.style.transform = "scale(1.04)";
-          rightSide.style.opacity = "0.4";
-          rightSide.style.transform = "scale(0.95)";
-        } else if (percent < 44) {
-          rightSide.style.opacity = "1";
-          rightSide.style.transform = "scale(1.04)";
-          leftSide.style.opacity = "0.4";
-          leftSide.style.transform = "scale(0.95)";
-        } else {
-          leftSide.style.opacity = "1";
-          leftSide.style.transform = "scale(1)";
-          rightSide.style.opacity = "1";
-          rightSide.style.transform = "scale(1)";
-        }
-      }
     };
 
     const startDrag = (e) => {
       e.preventDefault();
       isDragging = true;
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      updatePosition(clientX);
+      updateWipe(clientX);
     };
 
     const onDrag = (e) => {
       if (!isDragging) return;
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      updatePosition(clientX);
+      updateWipe(clientX);
     };
 
     const stopDrag = () => {
