@@ -334,7 +334,7 @@ a {
 }
 
 /* =========================================================
-   SECTION 4: MATERIALS (ZOOM-OUT ON HOVER)
+   SECTION 4: MATERIALS (BODACIOUS GALLERY REVERSE ZOOM-OUT)
    ========================================================= */
 .section-materials .grid-2col {
   grid-template-columns: 1fr 1.15fr;
@@ -342,26 +342,36 @@ a {
 }
 
 .material-showcase {
-  position: relative;
   width: 100%;
   height: 600px;
-  border-radius: 0;
-  overflow: hidden;
-  cursor: pointer;
 }
 
-/* Default state: strongly zoomed in */
-.material-showcase img {
+.material-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Default state: zoomed in */
+.material-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.2);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.22);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Hover state: smoothly zooms out to normal */
-.material-showcase:hover img {
+/* Hover state: frame subtly pulls back + photo zooms out cleanly */
+.material-showcase:hover .material-frame {
+  transform: scale(0.96);
+}
+
+.material-showcase:hover .material-frame img {
   transform: scale(1);
 }
 
