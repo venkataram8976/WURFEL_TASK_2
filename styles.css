@@ -252,19 +252,6 @@ a {
 }
 
 /* =========================================================
-   SECTION 3: INTERACTIVE PANELS (Bodacious-Inspired)
-   ========================================================= */
-.crafted-header {
-  max-width: 680px;
-  margin-bottom: 42px;
-}
-
-.crafted-header p {
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-/* =========================================================
    SECTION 3: CRAFTED WITH LOVE (5-IMAGE BENTO COLLAGE)
    ========================================================= */
 .crafted-header {
@@ -341,9 +328,6 @@ a {
 /* =========================================================
    SECTION 4: MATERIALS
    ========================================================= */
-/* =========================================================
-   SECTION 4: MATERIALS
-   ========================================================= */
 .section-materials .grid-2col {
   grid-template-columns: 1fr 1.15fr;
   gap: 72px;
@@ -368,51 +352,49 @@ a {
 }
 
 /* =========================================================
-   SECTION 5: GLOBAL RECOGNITION (DRAG SLIDER)
+   SECTION 5: GLOBAL RECOGNITION (TROPHY STAGE + DRAG LINE)
    ========================================================= */
-.award-compare {
+.awards-stage {
+  --split: 50%;
   position: relative;
-  height: 430px;
-  overflow: hidden;
-  border-radius: 2px;
+  display: grid;
+  grid-template-columns: var(--split) 1fr;
+  min-height: 500px;
+  align-items: start;
   user-select: none;
-  touch-action: none;
 }
 
-.compare-layer {
-  position: absolute;
-  inset: 0;
+.awards-visuals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 16px 48px 24px 0;
 }
 
-.compare-left {
-  clip-path: inset(0 50% 0 0);
+.trophy {
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
-.award-badge {
-  position: absolute;
-  bottom: 18px;
-  padding: 6px 12px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background-color: rgba(245, 240, 234, 0.92);
-  color: var(--text-color);
+.trophy-good-design {
+  max-height: 185px;
+  margin-top: 28px;
 }
 
-.award-badge-left {
-  left: 18px;
+.trophy-dna-paris {
+  max-height: 310px;
 }
 
-.award-badge-right {
-  right: 18px;
-}
-
-.compare-divider {
+/* Tall vertical divider line */
+.awards-divider {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
-  width: 2px;
+  left: var(--split);
+  width: 1.5px;
   background-color: var(--text-color);
   transform: translateX(-50%);
   z-index: 3;
@@ -423,34 +405,59 @@ a {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 240, 234, 0.3);
+  border: none;
   background-color: var(--text-color);
   color: var(--bg-color);
   font-family: var(--font-primary);
-  font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.03em;
   cursor: ew-resize;
+  transition: transform 0.2s ease;
+}
+
+.drag-handle:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* Right text block aligned to lower half like the 2nd image */
+.awards-copy {
+  padding: 255px 0 12px 42px;
+}
+
+.awards-copy .section-heading {
+  margin-bottom: 14px;
+}
+
+.awards-copy p {
+  color: var(--text-muted);
+  max-width: 410px;
 }
 
 .awards-list {
   list-style: none;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .awards-list li {
-  border-left: 2px solid var(--text-color);
+  border-left: 1.5px solid var(--text-color);
   padding-left: 14px;
   margin-bottom: 16px;
   display: flex;
   flex-direction: column;
   font-size: 14px;
+  line-height: 1.45;
 }
 
 .awards-list strong {
   font-weight: 500;
+}
+
+.awards-cta {
+  margin-top: 32px;
 }
 
 /* =========================================================
@@ -656,6 +663,34 @@ a {
 
    .material-showcase {
     height: 440px;
+  }
+
+   .awards-stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 32px;
+  }
+
+  .awards-visuals {
+    padding: 0;
+    gap: 20px;
+  }
+
+  .trophy-good-design {
+    max-height: 130px;
+    margin-top: 0;
+  }
+
+  .trophy-dna-paris {
+    max-height: 220px;
+  }
+
+  .awards-divider {
+    display: none;
+  }
+
+  .awards-copy {
+    padding: 0;
   }
 }
 
