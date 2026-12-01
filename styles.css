@@ -352,14 +352,13 @@ a {
 }
 
 /* =========================================================
-   SECTION 5: GLOBAL RECOGNITION (SIDE-BY-SIDE DRAG + TEXT BELOW)
+   SECTION 5: GLOBAL RECOGNITION (FULL-WIDTH DRAG + TEXT BELOW)
    ========================================================= */
 .awards-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: 50% 50%;
-  height: 420px;
-  background-color: var(--bg-color); /* Lets multiply blend remove white JPG boxes */
+  width: 100%;
+  height: 440px;
+  background-color: var(--bg-color);
   border-bottom: 1px solid var(--border-subtle);
   user-select: none;
   -webkit-user-select: none;
@@ -368,26 +367,38 @@ a {
   cursor: ew-resize;
 }
 
-.award-side {
+.award-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 36px;
-  overflow: hidden;
-  min-width: 0;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  padding: 24px;
+  background-color: var(--bg-color);
 }
 
-.award-side img {
+.award-layer img {
   width: 100%;
   height: 100%;
-  max-height: 350px;
+  max-height: 370px;
   object-fit: contain;
   mix-blend-mode: multiply;
   pointer-events: none;
   -webkit-user-drag: none;
 }
 
+.award-layer-back {
+  z-index: 1;
+}
+
+.award-layer-front {
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* Draggable vertical line + handle */
 .awards-divider {
   position: absolute;
   top: 0;
@@ -436,13 +447,13 @@ a {
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-/* Text layout below both photos */
+/* Single-column text layout below photos */
 .awards-bottom-info {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 48px;
-  align-items: start;
   padding-top: 40px;
+}
+
+.awards-bottom-left {
+  max-width: 540px;
 }
 
 .awards-bottom-left .section-heading {
@@ -451,18 +462,17 @@ a {
 
 .awards-bottom-left p {
   color: var(--text-muted);
-  max-width: 480px;
 }
 
 .awards-list {
   list-style: none;
-  margin-top: 8px;
+  margin-top: 24px;
 }
 
 .awards-list li {
   border-left: 1.5px solid var(--text-color);
   padding-left: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
   font-size: 14px;
@@ -669,63 +679,45 @@ a {
     display: block;
   }
 
+  .material-showcase {
+    height: 440px;
+  }
+
+  /* Section 5: Keep Drag Wipe Slider working on tablet/mobile */
+  .awards-stage {
+    height: 300px;
+  }
+
+  .award-layer {
+    padding: 14px;
+  }
+
+  .awards-bottom-info {
+    padding-top: 28px;
+  }
+
   .clientele-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
-
-   .material-showcase {
-    height: 440px;
-  }
-
-   .awards-stage {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    gap: 32px;
-  }
-
-  .awards-visuals {
-    padding: 0;
-    gap: 20px;
-  }
-
-  .trophy-good-design {
-    max-height: 130px;
-    margin-top: 0;
-  }
-
-  .trophy-dna-paris {
-    max-height: 220px;
-  }
-
-  .awards-divider {
-    display: none;
-  }
-
-  .awards-copy {
-    padding: 0;
-  }
-
-   .awards-stage {
-    height: 280px;
-  }
-
-  .award-side {
-    padding: 12px 18px;
-  }
-
-  .awards-bottom-info {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 }
 
 @media (max-width: 560px) {
-  .clientele-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .hero {
     min-height: 68vh;
+  }
+
+  .awards-stage {
+    height: 240px;
+  }
+
+  .drag-handle {
+    width: 44px;
+    height: 44px;
+    font-size: 11px;
+  }
+
+  .clientele-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
