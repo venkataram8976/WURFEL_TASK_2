@@ -132,6 +132,12 @@ a {
   justify-content: space-between;
 }
 
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
 .brand-logo svg {
   height: 36px;
   width: auto;
@@ -139,7 +145,7 @@ a {
 }
 
 /* =========================================================
-   HERO
+   HERO (LOOPING VIDEO)
    ========================================================= */
 .hero {
   position: relative;
@@ -147,6 +153,7 @@ a {
   display: flex;
   align-items: center;
   color: #f5f0ea;
+  background-color: #18201a;
   overflow: hidden;
 }
 
@@ -155,9 +162,12 @@ a {
   inset: 0;
   z-index: 0;
   background-color: #18201a;
+  pointer-events: none;
 }
 
 .hero-video {
+  position: relative;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -168,6 +178,8 @@ a {
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
     rgba(24, 32, 26, 0.82) 0%,
@@ -178,7 +190,7 @@ a {
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding-top: 40px;
   padding-bottom: 40px;
 }
@@ -233,30 +245,17 @@ a {
 }
 
 .intro-main-img {
+  position: relative;
   height: auto;
   overflow: hidden;
   border-radius: 2px;
 }
 
-.intro-sub-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.intro-thumb {
-  height: 160px;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.intro-main-img img,
-.intro-thumb img {
+.intro-main-img img {
   transition: transform 0.7s ease;
 }
 
-.intro-main-img:hover img,
-.intro-thumb:hover img {
+.intro-main-img:hover img {
   transform: scale(1.04);
 }
 
@@ -277,7 +276,7 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr 1.05fr 2fr;
   grid-template-rows: 1fr 1.35fr;
-  gap: 0; /* Seamless edge-to-edge collage like the screenshot; change to 6px if you want thin gaps */
+  gap: 0;
   height: 580px;
   overflow: hidden;
 }
@@ -296,15 +295,12 @@ a {
   object-fit: cover;
   display: block;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
-/* Slight smooth zoom on hover */
 .collage-item:hover img {
   transform: scale(1.06);
 }
 
-/* Grid Placement matching the reference image */
 .item-top-left {
   grid-column: 1 / 2;
   grid-row: 1 / 2;
@@ -355,17 +351,15 @@ a {
   cursor: pointer;
 }
 
-/* Default state: image starts zoomed in inside the fixed frame */
 .material-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.22);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.36, 1);
 }
 
-/* Hover state: only the image zooms out */
 .material-frame:hover img {
   transform: scale(1);
 }
@@ -417,7 +411,6 @@ a {
   clip-path: inset(0 50% 0 0);
 }
 
-/* Draggable vertical line + handle */
 .awards-divider {
   position: absolute;
   top: 0;
@@ -466,7 +459,6 @@ a {
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-/* Single-column text layout below photos */
 .awards-bottom-info {
   padding-top: 40px;
 }
@@ -503,7 +495,7 @@ a {
 }
 
 /* =========================================================
-   SECTION 6: INVITATION
+   SECTION 6: INVITATION (2-LINE TITLE + HOVER ZOOM)
    ========================================================= */
 .section-invitation .grid-2col {
   grid-template-columns: 1fr 1.15fr;
@@ -517,7 +509,7 @@ a {
 }
 
 .invitation-media {
-  position: relative; /* Required so overflow:hidden clips the zoomed image properly */
+  position: relative;
   width: 100%;
   height: 600px;
   overflow: hidden;
@@ -690,7 +682,6 @@ a {
     gap: 32px;
   }
 
-  /* Section 3: Mobile 2-column collage matching Mobile PDF */
   .crafted-collage {
     grid-template-columns: 1fr 1.1fr;
     grid-template-rows: 150px 150px 150px;
@@ -727,13 +718,11 @@ a {
     display: block;
   }
 
-  /* Section 4 & 6 tall mobile images */
   .material-showcase,
   .invitation-media {
     height: 440px;
   }
 
-  /* Section 5 Drag stage */
   .awards-stage {
     height: 300px;
   }
@@ -746,13 +735,11 @@ a {
     padding-top: 28px;
   }
 
-  /* Section 7 Clientele: 3x2 grid like Mobile PDF */
   .clientele-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
 
-  /* Section 8 Form: Clean single-column spacing */
   .form-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -786,7 +773,7 @@ a {
   }
 
   .section-invitation .section-heading {
-    font-size: 1.08rem; /* Keeps 2-line layout on narrow phones */
+    font-size: 1.08rem;
   }
 
   .material-showcase,
@@ -804,7 +791,6 @@ a {
     font-size: 11px;
   }
 
-  /* Keep 3x2 grid on mobile phones as shown in Mobile PDF */
   .clientele-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
