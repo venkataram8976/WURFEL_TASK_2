@@ -12,96 +12,74 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.12 }
   );
 
   revealElements.forEach((el) => revealObserver.observe(el));
 
   /* ---------------------------------------------------------
-     2. BODACIOUS-INSPIRED INTERACTIVE PANELS
+     2. SIDE-BY-SIDE AWARDS DRAG RESIZER
      --------------------------------------------------------- */
-  const panels = document.querySelectorAll("#interactivePanels .panel");
-
-  panels.forEach((panel) => {
-    const activatePanel = () => {
-      panels.forEach((item) => item.classList.remove("active"));
-      panel.classList.add("active");
-    };
-
-    panel.addEventListener("mouseenter", activatePanel);
-    panel.addEventListener("click", activatePanel);
-    panel.addEventListener("focus", activatePanel);
-  });
-
-  /* ---------------------------------------------------------
-     3. MATERIAL FINISH PILLS
-     --------------------------------------------------------- */
-  const materialPills = document.querySelectorAll(".material-pills .pill");
-  const materialCaption = document.getElementById("materialCaption");
-
-  materialPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      materialPills.forEach((btn) => {
-        btn.classList.remove("active");
-        btn.setAttribute("aria-selected", "false");
-      });
-      pill.classList.add("active");
-      pill.setAttribute("aria-selected", "true");
-      materialCaption.textContent = pill.dataset.material;
-    });
-  });
-
-  /* ---------------------------------------------------------
-     4. INTERACTIVE "DRAG" AWARD COMPARISON SLIDER
-     --------------------------------------------------------- */
-  const compareContainer = document.getElementById("awardCompare");
-  const compareOverlay = document.getElementById("compareOverlay");
-  const compareDivider = document.getElementById("compareDivider");
+  const awardsStage = document.getElementById("awardsStage");
+  const awardsDivider = document.getElementById("awardsDivider");
   let isDragging = false;
 
-  const updateSliderPosition = (clientX) => {
-    const rect = compareContainer.getBoundingClientRect();
-    let offsetX = clientX - rect.left;
-    offsetX = Math.max(0, Math.min(offsetX, rect.width));
-    const percentage = (offsetX / rect.width) * 100;
+  if (awardsStage && awardsDivider) {
+    const moveDivider = (clientX) => {
+      const rect = awardsStage.getBoundingClientRect();
+      let percentage = ((clientX - rect.left) / rect.width) * 100;
+      percentage = Math.max(15, Math.min(percentage, 85));
+      awardsStage.style.setProperty("--split", `${percentage}%`);
+    };
 
-    compareOverlay.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
-    compareDivider.style.left = `${percentage}%`;
-  };
+    // Mouse & Touch / Pointer drag on the handle and line
+    awardsDivider.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      isDragging = true;
+      moveDivider(e.clientX);
+    });
 
-  compareContainer.addEventListener("pointerdown", (e) => {
-    isDragging = true;
-    compareContainer.setPointerCapture(e.pointerId);
-    updateSliderPosition(e.clientX);
-  });
+    // Also allow clicking/dragging anywhere inside the awards box
+    awardsStage.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      moveDivider(e.clientX);
+    });
 
-  compareContainer.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    updateSliderPosition(e.clientX);
-  });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      moveDivider(e.clientX);
+    });
 
-  compareContainer.addEventListener("pointerup", () => {
-    isDragging = false;
-  });
+    window.addEventListener("pointerup", () => {
+      isDragging = false;
+    });
+
+    window.addEventListener("pointercancel", () => {
+      isDragging = false;
+    });
+  }
 
   /* ---------------------------------------------------------
-     5. PRIVATE TOUR FORM SUBMISSION
+     3. PRIVATE TOUR FORM SUBMISSION
      --------------------------------------------------------- */
   const tourForm = document.getElementById("tourForm");
   const formFeedback = document.getElementById("formFeedback");
 
-  tourForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (tourForm && formFeedback) {
+    tourForm.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-    if (!tourForm.checkValidity()) {
-      formFeedback.textContent = "Please complete all required fields to schedule your private tour.";
-      formFeedback.style.color = "#8b2626";
-      return;
-    }
+      if (!tourForm.checkValidity()) {
+        formFeedback.textContent =
+          "Please complete all required fields to schedule your private tour.";
+        formFeedback.style.color = "#8b2626";
+        return;
+      }
 
-    const name = tourForm.elements["name"].value.trim();
-    formFeedback.textContent = `Thank you, ${name}. Our Würfel Amoré concierge team in New Delhi will contact you shortly.`;
-    formFeedback.style.color = "#18201a";
-    tourForm.reset();
-  });
+      const name = tourForm.elements["name"].value.trim();
+      formFeedback.textContent = `Thank you, ${name}. Our Würfel Amoré concierge team in New Delhi will contact you shortly.`;
+      formFeedback.style.color = "#18201a";
+      tourForm.reset();
+    });
+  }
 });
