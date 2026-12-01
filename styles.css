@@ -355,14 +355,17 @@ a {
    SECTION 5: GLOBAL RECOGNITION (SIDE-BY-SIDE DRAG + TEXT BELOW)
    ========================================================= */
 .awards-stage {
-  --split: 50%;
   position: relative;
   display: grid;
-  grid-template-columns: var(--split) 1fr;
+  grid-template-columns: 50% 50%;
   height: 420px;
+  background-color: var(--bg-color); /* Lets multiply blend remove white JPG boxes */
   border-bottom: 1px solid var(--border-subtle);
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
   overflow: hidden;
+  cursor: ew-resize;
 }
 
 .award-side {
@@ -372,6 +375,7 @@ a {
   padding: 24px 36px;
   overflow: hidden;
   min-width: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .award-side img {
@@ -379,20 +383,19 @@ a {
   height: 100%;
   max-height: 350px;
   object-fit: contain;
-  mix-blend-mode: multiply; /* Blends white JPG background into #f5f0ea */
+  mix-blend-mode: multiply;
   pointer-events: none;
-  transition: transform 0.2s ease;
+  -webkit-user-drag: none;
 }
 
-/* Draggable vertical divider */
 .awards-divider {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: var(--split);
-  width: 32px;
+  left: 50%;
+  width: 36px;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 10;
   cursor: ew-resize;
   touch-action: none;
 }
@@ -406,6 +409,7 @@ a {
   width: 1.5px;
   background-color: var(--text-color);
   transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .drag-handle {
@@ -424,6 +428,7 @@ a {
   font-size: 13px;
   letter-spacing: 0.03em;
   cursor: ew-resize;
+  touch-action: none;
   transition: transform 0.2s ease;
 }
 
