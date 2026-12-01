@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Würfel Mansion™ | Würfel Amoré — Bespoke Kitchens & Wardrobes</title>
+  <title>Würfel Mansion™ | Würfel Amoré — Bespoke Kitchens &amp; Wardrobes</title>
 
   <!-- Google Fonts: Montserrat (Light 300 primary + weights for hierarchy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,9 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body id="top">
   <!-- ================= HEADER ================= -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-logo" aria-label="Würfel Mansion Home">
         <!-- Custom SVG matching the provided Würfel Mansion™ logo -->
@@ -36,9 +36,10 @@
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
+  <!-- ================= HERO SECTION (LOOPING VIDEO) ================= -->
   <section class="hero">
     <div class="hero-media">
+      <!-- Replace assets/hero-tour.mp4 with your local video filename -->
       <video
         class="hero-video"
         autoplay
@@ -47,7 +48,7 @@
         playsinline
         preload="auto"
       >
-        <source src="assets/hero_tour.mp4" type="video/mp4" />
+        <source src="assets/hero-tour.mp4" type="video/mp4" />
       </video>
       <div class="hero-overlay"></div>
     </div>
@@ -245,7 +246,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- ================= SECTION 6: INVITATION ================= -->
   <section class="section section-invitation">
     <div class="container grid-2col align-center">
