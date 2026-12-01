@@ -352,52 +352,72 @@ a {
 }
 
 /* =========================================================
-   SECTION 5: GLOBAL RECOGNITION (TROPHY STAGE + DRAG LINE)
+   SECTION 5: GLOBAL RECOGNITION (DRAG WIPE STAGE)
    ========================================================= */
 .awards-stage {
-  --split: 50%;
+  --divider-pos: 50%; /* Starts centered between awards and text */
   position: relative;
   display: grid;
-  grid-template-columns: var(--split) 1fr;
-  min-height: 500px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  align-items: center;
   user-select: none;
 }
 
-.awards-visuals {
+.awards-wipe-area {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+}
+
+.award-layer {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
-  padding: 16px 48px 24px 0;
+  padding: 20px 44px 20px 10px;
+  background-color: var(--bg-color);
 }
 
-.trophy {
-  width: auto;
-  height: auto;
+.award-layer img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
   object-fit: contain;
-  display: block;
+  mix-blend-mode: multiply; /* Removes white JPG background on #f5f0ea */
+  pointer-events: none;
 }
 
-.trophy-good-design {
-  max-height: 185px;
-  margin-top: 28px;
+.award-layer-front {
+  /* Clips cleanly in sync with the divider */
+  clip-path: inset(0 0 0 0);
 }
 
-.trophy-dna-paris {
-  max-height: 310px;
-}
-
-/* Tall vertical divider line */
+/* Draggable vertical divider */
 .awards-divider {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: var(--split);
+  left: var(--divider-pos);
+  width: 24px; /* Wide invisible grab target */
+  transform: translateX(-50%);
+  z-index: 5;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* Visible 1.5px black line inside the grab target */
+.awards-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
   width: 1.5px;
   background-color: var(--text-color);
   transform: translateX(-50%);
-  z-index: 3;
 }
 
 .drag-handle {
@@ -423,9 +443,9 @@ a {
   transform: translate(-50%, -50%) scale(1.06);
 }
 
-/* Right text block aligned to lower half like the 2nd image */
+/* Right text block */
 .awards-copy {
-  padding: 255px 0 12px 42px;
+  padding: 160px 0 16px 48px;
 }
 
 .awards-copy .section-heading {
@@ -457,7 +477,7 @@ a {
 }
 
 .awards-cta {
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 /* =========================================================
