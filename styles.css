@@ -131,10 +131,12 @@ a {
   cursor: pointer;
 }
 
-.brand-logo svg {
-  height: 36px;
+.brand-logo img {
+  height: 34px;
   width: auto;
+  object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 
 /* Hero */
@@ -699,8 +701,9 @@ a {
     height: 66px;
   }
 
-  .brand-logo svg {
-    height: 28px;
+  .brand-logo img {
+    height: 26px;
+    width: auto;
   }
 
   .btn-sm {
