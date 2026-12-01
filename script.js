@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   initReveal();
   initHeroVideo();
   initAwardsSlider();
@@ -8,137 +8,164 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initReveal() {
   const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("visible"));
-    return;
+
+  function revealItems() {
+    for (let i = 0; i < items.length; i++) {
+      const position = items[i].getBoundingClientRect().top;
+      const screenHeight = window.innerHeight;
+
+      if (position < screenHeight - 50) {
+        items[i].classList.add("visible");
+      }
+    }
   }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
+  window.addEventListener("scroll", revealItems);
 
-  items.forEach((el) => observer.observe(el));
+  revealItems();
 }
+
 
 function initHeroVideo() {
   const video = document.getElementById("heroVideo");
 
-  if (!video) return;
-
-  const mobile = window.matchMedia("(max-width: 768px)");
-
-  function playVideo() {
-    video.muted = true;
-
-    video.play().catch((error) => {
-      console.error("Playback error:", error);
-    });
+  if (!video) {
+    return;
   }
 
   function updateVideo() {
-    const source = mobile.matches
-      ? "assets/mobile-video.mp4"
-      : "assets/desktop-video.mp4";
+    let source;
 
-    video.src = source;
-    video.load();
+    if (window.innerWidth <= 768) {
+      source = "assets/mobile-video.mp4";
+    } else {
+      source = "assets/desktop-video.mp4";
+    }
 
-    console.log("Selected video:", source);
+    if (video.getAttribute("src") !== source) {
+      video.src = source;
+      video.muted = true;
+      video.load();
+    }
   }
 
-  video.addEventListener("canplay", playVideo);
-
-  video.addEventListener("error", () => {
-    console.error("Video source:", video.src);
-    console.error("Video error:", video.error);
+  video.addEventListener("canplay", function () {
+    video.play().catch(function (error) {
+      console.error("Playback error:", error);
+    });
   });
 
-  mobile.addEventListener("change", updateVideo);
+  window.addEventListener("resize", updateVideo);
 
   updateVideo();
 }
+
 
 function initAwardsSlider() {
   const stage = document.getElementById("awardsStage");
   const divider = document.getElementById("awardsDivider");
   const frontLayer = document.getElementById("awardFrontLayer");
-  if (!stage || !divider || !frontLayer) return;
+
+  if (!stage || !divider || !frontLayer) {
+    return;
+  }
 
   let dragging = false;
 
-  const getClientX = (e) => (e.touches ? e.touches[0].clientX : e.clientX);
-
-  const updateWipe = (clientX) => {
+  function moveSlider(clientX) {
     const rect = stage.getBoundingClientRect();
-    if (!rect.width) return;
 
-    const raw = ((clientX - rect.left) / rect.width) * 100;
-    const percent = Math.max(3, Math.min(raw, 97));
+    if (rect.width === 0) {
+      return;
+    }
 
-    frontLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
-    divider.style.left = `${percent}%`;
-  };
+    let percent = (clientX - rect.left) / rect.width * 100;
 
-  const startDrag = (e) => {
-    if (e.cancelable) e.preventDefault();
+    if (percent < 3) {
+      percent = 3;
+    }
+
+    if (percent > 97) {
+      percent = 97;
+    }
+
+    frontLayer.style.clipPath =
+      "inset(0 " + (100 - percent) + "% 0 0)";
+
+    divider.style.left = percent + "%";
+  }
+
+  stage.style.touchAction = "none";
+
+  stage.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
     dragging = true;
-    updateWipe(getClientX(e));
-  };
+    stage.setPointerCapture(e.pointerId);
+    moveSlider(e.clientX);
+  });
 
-  const onDrag = (e) => {
-    if (!dragging) return;
-    if (e.cancelable) e.preventDefault();
-    updateWipe(getClientX(e));
-  };
+  stage.addEventListener("pointermove", function (e) {
+    if (dragging === true) {
+      moveSlider(e.clientX);
+    }
+  });
 
-  const stopDrag = () => {
+  stage.addEventListener("pointerup", function () {
     dragging = false;
-  };
+  });
 
-  stage.addEventListener("mousedown", startDrag);
-  window.addEventListener("mousemove", onDrag);
-  window.addEventListener("mouseup", stopDrag);
-
-  stage.addEventListener("touchstart", startDrag, { passive: false });
-  window.addEventListener("touchmove", onDrag, { passive: false });
-  window.addEventListener("touchend", stopDrag);
+  stage.addEventListener("pointercancel", function () {
+    dragging = false;
+  });
 }
+
 
 function initLogoScroll() {
   const logo = document.querySelector(".brand-logo");
-  if (!logo) return;
 
-  logo.addEventListener("click", (e) => {
+  if (!logo) {
+    return;
+  }
+
+  logo.addEventListener("click", function (e) {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   });
 }
+
 
 function initTourForm() {
   const form = document.getElementById("tourForm");
   const feedback = document.getElementById("formFeedback");
-  if (!form || !feedback) return;
 
-  form.addEventListener("submit", (e) => {
+  if (!form || !feedback) {
+    return;
+  }
+
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    if (!form.checkValidity()) {
-      feedback.textContent = "Please complete all required fields to schedule your private tour.";
+    if (form.checkValidity() === false) {
+      feedback.textContent =
+        "Please complete all required fields to schedule your private tour.";
+
       feedback.style.color = "#8b2626";
+
       return;
     }
 
     const name = form.elements["name"].value.trim();
-    feedback.textContent = `Thank you, ${name}. Our Würfel Amoré concierge team in New Delhi will contact you shortly.`;
+
+    feedback.textContent =
+      "Thank you, " + name +
+      ". Our Würfel Amoré concierge team in New Delhi will contact you shortly.";
+
     feedback.style.color = "#18201a";
+
     form.reset();
   });
 }
