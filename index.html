@@ -188,28 +188,33 @@
   <section class="section section-awards">
     <div class="container">
       <div class="awards-stage reveal" id="awardsStage">
-        <!-- Left Side: Award Trophies -->
-        <div class="awards-visuals">
-          <img
-            src="assets/Wurfel_Global_award_winner.jpg"
-            alt="Good Design Award 2025 Trophy"
-            class="trophy trophy-good-design"
-          />
-          <img
-            src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
-            alt="DNA Paris Design Award 2025 Trophy"
-            class="trophy trophy-dna-paris"
-          />
+        <!-- Left 50%: Layered Award Wipe Area -->
+        <div class="awards-wipe-area">
+          <!-- Revealed as you drag left -->
+          <div class="award-layer award-layer-back">
+            <img
+              src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
+              alt="Würfel Best Modular Kitchen Brand Awards"
+            />
+          </div>
+
+          <!-- Default visible layer (Global Recognition Awards) -->
+          <div class="award-layer award-layer-front" id="awardFrontLayer">
+            <img
+              src="assets/Wurfel_Global_award_winner.jpg"
+              alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
+            />
+          </div>
         </div>
 
-        <!-- Vertical Center Divider + Drag Handle -->
+        <!-- Draggable Vertical Line + Handle -->
         <div class="awards-divider" id="awardsDivider">
-          <button type="button" class="drag-handle" aria-label="Drag divider">
+          <button type="button" class="drag-handle" aria-label="Drag left to compare awards">
             Drag
           </button>
         </div>
 
-        <!-- Right Side: Global Recognition Copy -->
+        <!-- Right 50%: Global Recognition Copy -->
         <div class="awards-copy">
           <h2 class="section-heading">GLOBAL RECOGNITION</h2>
           <p>
