@@ -21,65 +21,60 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-     2. HERO VIDEO AUTOPLAY & RESPONSIVE PLAYBACK LOCK
+     2. HERO VIDEO (AUTO-SWAP DESKTOP & MOBILE VIDEOS)
      --------------------------------------------------------- */
   const heroVideo = document.getElementById("heroVideo");
 
   if (heroVideo) {
-    const forcePlayVideo = () => {
+    let activeMode = null;
+
+    const playSafely = () => {
       heroVideo.defaultMuted = true;
       heroVideo.muted = true;
       heroVideo.playsInline = true;
-      heroVideo.setAttribute("muted", "");
-      heroVideo.setAttribute("playsinline", "");
-
-      if (heroVideo.paused) {
-        const playPromise = heroVideo.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Will retry automatically on first user gesture below
-          });
-        }
-      }
+      heroVideo.play().catch(() => {});
     };
 
-    // Log a clear message in F12 Console if the video path or format fails
+    const syncHeroVideo = () => {
+      const nextMode = window.innerWidth <= 768 ? "mobile" : "desktop";
+      const targetSrc =
+        nextMode === "mobile"
+          ? heroVideo.dataset.mobile
+          : heroVideo.dataset.desktop;
+
+      if (activeMode !== nextMode && targetSrc) {
+        activeMode = nextMode;
+        heroVideo.setAttribute("src", targetSrc);
+        heroVideo.load();
+      }
+
+      playSafely();
+    };
+
     heroVideo.addEventListener("error", () => {
-      console.warn(
-        "Hero video could not load. Check that assets/hero-tour.mp4 exists and is H.264 MP4."
-      );
+      console.warn("Could not load video:", heroVideo.getAttribute("src"));
     });
 
-    // Play on initial load and as soon as browser decodes frames
-    forcePlayVideo();
-    heroVideo.addEventListener("loadeddata", forcePlayVideo);
-    heroVideo.addEventListener("canplay", forcePlayVideo);
+    heroVideo.addEventListener("loadeddata", playSafely);
+    heroVideo.addEventListener("canplay", playSafely);
 
-    // Debounced re-play after viewport resize or responsive toggle
+    // Run on page load
+    syncHeroVideo();
+
+    // Re-check cleanly when resizing or switching responsive mode
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(forcePlayVideo, 120);
+      resizeTimer = setTimeout(syncHeroVideo, 150);
     });
-
-    // Re-play if breakpoint changes or user switches back to tab
-    const mq = window.matchMedia("(max-width: 768px)");
-    if (mq.addEventListener) {
-      mq.addEventListener("change", forcePlayVideo);
-    }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) forcePlayVideo();
+      if (!document.hidden) playSafely();
     });
 
-    // Fallback unlock on first touch/click if browser paused autoplay
-    const unlockOnGesture = () => {
-      forcePlayVideo();
-      window.removeEventListener("pointerdown", unlockOnGesture);
-      window.removeEventListener("touchstart", unlockOnGesture);
-    };
-    window.addEventListener("pointerdown", unlockOnGesture, { once: true });
-    window.addEventListener("touchstart", unlockOnGesture, { once: true });
+    // Fallback unlock on first touch/click
+    window.addEventListener("pointerdown", playSafely, { once: true });
+    window.addEventListener("touchstart", playSafely, { once: true });
   }
 
   /* ---------------------------------------------------------
