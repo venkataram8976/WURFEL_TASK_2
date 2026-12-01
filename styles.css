@@ -341,44 +341,30 @@ a {
 /* =========================================================
    SECTION 4: MATERIALS
    ========================================================= */
-.material-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.pill {
-  background: transparent;
-  color: var(--text-color);
-  border: 1px solid var(--border-subtle);
-  padding: 8px 16px;
-  font-family: var(--font-primary);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.pill.active,
-.pill:hover {
-  background-color: var(--text-color);
-  color: var(--bg-color);
-  border-color: var(--text-color);
-}
-
-.material-caption {
-  margin-top: 12px;
-  font-size: 13px;
-  font-style: italic;
-  color: var(--text-color);
+/* =========================================================
+   SECTION 4: MATERIALS
+   ========================================================= */
+.section-materials .grid-2col {
+  grid-template-columns: 1fr 1.15fr;
+  gap: 72px;
 }
 
 .material-showcase {
-  height: 460px;
-  border-radius: 2px;
+  width: 100%;
+  height: 600px; /* Tall vertical framing matching the 2nd image */
+  border-radius: 0;
   overflow: hidden;
+}
+
+.material-showcase img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-showcase:hover img {
+  transform: scale(1.04); /* Subtle hover zoom */
 }
 
 /* =========================================================
@@ -666,6 +652,10 @@ a {
   .clientele-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
+  }
+
+   .material-showcase {
+    height: 440px;
   }
 }
 
