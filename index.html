@@ -182,54 +182,56 @@
       </div>
     </div>
   </section>
-
-  <!-- ================= SECTION 5: GLOBAL RECOGNITION (Interactive Drag Comparison) ================= -->
+  
+  <!-- ================= SECTION 5: GLOBAL RECOGNITION ================= -->
   <section class="section section-awards">
-    <div class="container grid-2col align-center">
-      <!-- Interactive Drag Showcase -->
-      <div class="award-compare reveal" id="awardCompare">
-        <div class="compare-layer compare-right">
+    <div class="container">
+      <div class="awards-stage reveal" id="awardsStage">
+        <!-- Left Side: Award Trophies -->
+        <div class="awards-visuals">
           <img
-            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80"
-            alt="DNA Paris Design Award 2025 Trophy Showcase"
+            src="assets/Wurfel_Global_award_winner.png"
+            alt="Good Design Award 2025 Trophy"
+            class="trophy trophy-good-design"
           />
-          <span class="award-badge award-badge-right">DNA Paris 2025</span>
+          <img
+            src="assets/Wurfel_Best_Modular_Kitchen_Brand.png"
+            alt="DNA Paris Design Award 2025 Trophy"
+            class="trophy trophy-dna-paris"
+          />
         </div>
 
-        <div class="compare-layer compare-left" id="compareOverlay">
-          <img
-            src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=80"
-            alt="Good Design Award 2025 Showcase"
-          />
-          <span class="award-badge award-badge-left">Good Design 2025</span>
-        </div>
-
-        <div class="compare-divider" id="compareDivider">
-          <button type="button" class="drag-handle" aria-label="Drag to compare awards">
+        <!-- Vertical Center Divider + Drag Handle -->
+        <div class="awards-divider" id="awardsDivider">
+          <button type="button" class="drag-handle" aria-label="Drag divider">
             Drag
           </button>
         </div>
+
+        <!-- Right Side: Global Recognition Copy -->
+        <div class="awards-copy">
+          <h2 class="section-heading">GLOBAL RECOGNITION</h2>
+          <p>
+            The only Indian Modular Kitchen brand to be honoured by two of the
+            world’s most prestigious design awards.
+          </p>
+
+          <ul class="awards-list">
+            <li>
+              <span>Winner of</span>
+              <strong>Good Design Award 2025</strong>
+            </li>
+            <li>
+              <strong>DNA Paris Design Award 2025</strong>
+              <span>Product Design - Katha</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div class="text-block reveal">
-        <h2 class="section-heading">GLOBAL RECOGNITION</h2>
-        <p>
-          The only Indian Modular Kitchen brand to be honoured by two of the world’s
-          most prestigious design awards.
-        </p>
-
-        <ul class="awards-list">
-          <li>
-            <span>Winner of</span>
-            <strong>Good Design Award 2025</strong>
-          </li>
-          <li>
-            <strong>DNA Paris Design Award 2025</strong>
-            <span>Product Design - Katha</span>
-          </li>
-        </ul>
-
-        <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
+      <!-- Bottom-Left CTA Button (Matches 2nd Image) -->
+      <div class="awards-cta reveal">
+        <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
       </div>
     </div>
   </section>
