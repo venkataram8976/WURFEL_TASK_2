@@ -144,7 +144,6 @@ a {
   display: flex;
   align-items: center;
   color: var(--bg);
-  background-color: var(--ink);
   overflow: hidden;
 }
 
@@ -152,17 +151,18 @@ a {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: var(--ink);
-  pointer-events: none;
+  overflow: hidden;
 }
 
 .hero-video {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  z-index: 0;
 }
 
 .hero-overlay {
