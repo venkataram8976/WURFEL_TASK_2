@@ -627,20 +627,36 @@ a {
     gap: 36px;
   }
 
-  .interactive-panels {
-    flex-direction: column;
+  .crafted-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 180px 240px;
     height: auto;
+    gap: 6px;
   }
 
-  .panel {
-    height: 240px;
-    flex: none;
+  .item-top-left {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
   }
 
-  .panel.active,
-  .panel:hover {
-    flex: none;
-    height: 300px;
+  .item-top-mid {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .item-bottom-left {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .item-middle-tall {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+
+  .item-right-tall {
+    grid-column: 2 / 3;
+    grid-row: 2 / 4;
   }
 
   .mobile-cta {
