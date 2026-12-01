@@ -21,7 +21,69 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-     2. FULL-WIDTH AWARDS DRAG WIPE SLIDER
+     2. HERO VIDEO AUTOPLAY & RESPONSIVE PLAYBACK LOCK
+     --------------------------------------------------------- */
+  const heroVideo = document.getElementById("heroVideo");
+
+  if (heroVideo) {
+    const forcePlayVideo = () => {
+      heroVideo.defaultMuted = true;
+      heroVideo.muted = true;
+      heroVideo.playsInline = true;
+      heroVideo.setAttribute("muted", "");
+      heroVideo.setAttribute("playsinline", "");
+
+      if (heroVideo.paused) {
+        const playPromise = heroVideo.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Will retry automatically on first user gesture below
+          });
+        }
+      }
+    };
+
+    // Log a clear message in F12 Console if the video path or format fails
+    heroVideo.addEventListener("error", () => {
+      console.warn(
+        "Hero video could not load. Check that assets/hero-tour.mp4 exists and is H.264 MP4."
+      );
+    });
+
+    // Play on initial load and as soon as browser decodes frames
+    forcePlayVideo();
+    heroVideo.addEventListener("loadeddata", forcePlayVideo);
+    heroVideo.addEventListener("canplay", forcePlayVideo);
+
+    // Debounced re-play after viewport resize or responsive toggle
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(forcePlayVideo, 120);
+    });
+
+    // Re-play if breakpoint changes or user switches back to tab
+    const mq = window.matchMedia("(max-width: 768px)");
+    if (mq.addEventListener) {
+      mq.addEventListener("change", forcePlayVideo);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) forcePlayVideo();
+    });
+
+    // Fallback unlock on first touch/click if browser paused autoplay
+    const unlockOnGesture = () => {
+      forcePlayVideo();
+      window.removeEventListener("pointerdown", unlockOnGesture);
+      window.removeEventListener("touchstart", unlockOnGesture);
+    };
+    window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+    window.addEventListener("touchstart", unlockOnGesture, { once: true });
+  }
+
+  /* ---------------------------------------------------------
+     3. FULL-WIDTH AWARDS DRAG WIPE SLIDER
      --------------------------------------------------------- */
   const awardsStage = document.getElementById("awardsStage");
   const awardsDivider = document.getElementById("awardsDivider");
@@ -70,7 +132,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-     3. PRIVATE TOUR FORM SUBMISSION
+     4. LOGO CLICK -> SMOOTH SCROLL TO TOP
+     --------------------------------------------------------- */
+  const brandLogo = document.querySelector(".brand-logo");
+  if (brandLogo) {
+    brandLogo.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5. PRIVATE TOUR FORM SUBMISSION
      --------------------------------------------------------- */
   const tourForm = document.getElementById("tourForm");
   const formFeedback = document.getElementById("formFeedback");
@@ -90,51 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
       formFeedback.textContent = `Thank you, ${name}. Our Würfel Amoré concierge team in New Delhi will contact you shortly.`;
       formFeedback.style.color = "#18201a";
       tourForm.reset();
-    });
-  }
-
-  /* ---------------------------------------------------------
-     4. LOGO CLICK -> SMOOTH SCROLL TO TOP
-     --------------------------------------------------------- */
-  const brandLogo = document.querySelector(".brand-logo");
-  if (brandLogo) {
-    brandLogo.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     5. KEEP HERO VIDEO PLAYING ACROSS RESPONSIVE RESIZES
-     --------------------------------------------------------- */
-  const heroVideos = document.querySelectorAll(".hero-video");
-
-  const syncHeroVideos = () => {
-    heroVideos.forEach((video) => {
-      const isVisible = window.getComputedStyle(video).display !== "none";
-
-      if (isVisible) {
-        video.muted = true; // Required by browsers before calling .play()
-        video.setAttribute("playsinline", "");
-        if (video.paused) {
-          const playPromise = video.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              // Ignore browser autoplay block if user hasn't interacted yet
-            });
-          }
-        }
-      } else {
-        video.pause();
-      }
-    });
-  };
-
-  if (heroVideos.length > 0) {
-    syncHeroVideos();
-    window.addEventListener("resize", syncHeroVideos);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncHeroVideos();
     });
   }
 });
