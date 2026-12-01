@@ -491,31 +491,32 @@ a {
   gap: 64px;
 }
 
-/* Fits "AN INVITATION TO EXPERIENCE" cleanly on 1 line, making 2 lines total */
 .section-invitation .section-heading {
-  font-size: clamp(1.25rem, 1.8vw, 1.68rem);
+  font-size: clamp(1.15rem, 1.75vw, 1.65rem);
   letter-spacing: 0.04em;
   line-height: 1.35;
 }
 
 .invitation-media {
+  position: relative; /* Required so overflow:hidden clips the zoomed image properly */
   width: 100%;
-  height: 600px; /* Tall portrait proportion matching the reference */
+  height: 600px;
   overflow: hidden;
   border-radius: 0;
+  cursor: pointer;
 }
 
 .invitation-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
-/* Slight smooth zoom on hover */
 .invitation-media:hover img {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 /* =========================================================
@@ -656,22 +657,24 @@ a {
 }
 
 /* =========================================================
-   RESPONSIVE (TABLET & MOBILE)
+   RESPONSIVE (TABLET & MOBILE — MATCHES BOTH PDFs)
    ========================================================= */
 @media (max-width: 960px) {
   .section {
-    padding: 68px 0;
+    padding: 64px 0;
   }
 
   .grid-2col,
-  .form-grid {
+  .section-materials .grid-2col,
+  .section-invitation .grid-2col {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
+  /* Section 3: Mobile 2-column collage matching Mobile PDF */
   .crafted-collage {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 180px 180px 240px;
+    grid-template-columns: 1fr 1.1fr;
+    grid-template-rows: 150px 150px 150px;
     height: auto;
     gap: 6px;
   }
@@ -682,18 +685,18 @@ a {
   }
 
   .item-top-mid {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-  }
-
-  .item-bottom-left {
     grid-column: 1 / 2;
     grid-row: 2 / 3;
   }
 
-  .item-middle-tall {
+  .item-bottom-left {
     grid-column: 1 / 2;
     grid-row: 3 / 4;
+  }
+
+  .item-middle-tall {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
   }
 
   .item-right-tall {
@@ -705,11 +708,13 @@ a {
     display: block;
   }
 
-  .material-showcase {
+  /* Section 4 & 6 tall mobile images */
+  .material-showcase,
+  .invitation-media {
     height: 440px;
   }
 
-  /* Section 5: Keep Drag Wipe Slider working on tablet/mobile */
+  /* Section 5 Drag stage */
   .awards-stage {
     height: 300px;
   }
@@ -722,23 +727,56 @@ a {
     padding-top: 28px;
   }
 
+  /* Section 7 Clientele: 3x2 grid like Mobile PDF */
   .clientele-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
 
-   .invitation-media {
-    height: 440px;
+  /* Section 8 Form: Clean single-column spacing */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-col {
+    gap: 14px;
   }
 }
 
 @media (max-width: 560px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .header-inner {
+    height: 66px;
+  }
+
+  .brand-logo svg {
+    height: 28px;
+  }
+
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
   .hero {
-    min-height: 68vh;
+    min-height: 74vh;
+  }
+
+  .section-invitation .section-heading {
+    font-size: 1.08rem; /* Keeps 2-line layout on narrow phones */
+  }
+
+  .material-showcase,
+  .invitation-media {
+    height: 380px;
   }
 
   .awards-stage {
-    height: 240px;
+    height: 230px;
   }
 
   .drag-handle {
@@ -747,7 +785,17 @@ a {
     font-size: 11px;
   }
 
+  /* Keep 3x2 grid on mobile phones as shown in Mobile PDF */
   .clientele-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .client-card h3 {
+    font-size: 11.5px;
+  }
+
+  .client-card p {
+    font-size: 10.5px;
   }
 }
