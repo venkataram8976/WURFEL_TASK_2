@@ -27,7 +27,6 @@ body {
   font-weight: 300;
   font-size: 15px;
   line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
