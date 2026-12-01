@@ -92,4 +92,15 @@ document.addEventListener("DOMContentLoaded", () => {
       tourForm.reset();
     });
   }
+
+  /* ---------------------------------------------------------
+     4. LOGO CLICK -> SMOOTH SCROLL TO TOP
+     --------------------------------------------------------- */
+  const brandLogo = document.querySelector(".brand-logo");
+  if (brandLogo) {
+    brandLogo.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 });
