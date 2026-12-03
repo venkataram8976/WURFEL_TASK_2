@@ -621,329 +621,193 @@
       </div>
     </section>
 
+    
+<section class="sec s-tour" id="tour">
+  <div class="container">
 
-    <!-- Section 8: Private Tour Form -->
-    <section class="sec s-tour" id="tour">
-      <div class="container">
+    <div class="rule"></div>
 
-        <div class="rule"></div>
+    <h2 class="rl">
+      Some experiences are worth making time for.
+    </h2>
 
-        <h2 class="rl">
-          Some experiences are worth making time for.
-        </h2>
+    <p class="rl">
+      Discover an extraordinary world of design,
+      craftsmanship and considered living.
+    </p>
 
-        <p class="rl">
-          We invite you to discover Würfel Mansion through
-          a private, thoughtfully curated viewing.
-        </p>
+    <p class="rl">
+      Share your details, and our team will personally
+      assist you in arranging your private visit to
+      Würfel Mansion.
+    </p>
 
-        <p class="rl">
-          Share your details, and our team will personally
-          assist you in arranging your visit.
-        </p>
+    <form class="form rl" id="tourForm" method="post">
 
-        <!-- Footer Enquiry Form -->
-        <form
-          class="form rl"
-          id="tourForm"
-          method="post">
+      <input class="form-control"
+             type="text"
+             name="name"
+             placeholder="Name"
+             aria-label="Name"
+             autocomplete="name"
+             required>
 
-          <input
-            class="form-control"
-            type="text"
-            name="name"
-            placeholder="Name"
-            aria-label="Name"
-            autocomplete="name"
-            required>
+      <input class="form-control"
+             type="tel"
+             name="mobile"
+             placeholder="Mobile Number"
+             aria-label="Mobile Number"
+             inputmode="numeric"
+             maxlength="10"
+             pattern="[0-9]{10}"
+             autocomplete="tel"
+             required>
 
-          <input
-            class="form-control"
-            type="tel"
-            name="mobile"
-            inputmode="numeric"
-            placeholder="Mobile Number"
-            aria-label="Mobile Number"
-            maxlength="10"
-            pattern="[0-9]{10}"
-            autocomplete="tel"
-            required>
+      <input class="form-control"
+             type="email"
+             name="email"
+             placeholder="Email ID"
+             aria-label="Email ID"
+             autocomplete="email"
+             required>
 
-          <input
-            class="form-control"
-            type="email"
-            name="email"
-            placeholder="Email ID"
-            aria-label="Email ID"
-            autocomplete="email"
-            required>
+      <select class="form-control"
+              name="need"
+              aria-label="What are you looking for?"
+              required>
 
-          <select
-            class="form-control"
-            name="need"
-            aria-label="What are you looking for?"
-            required>
+        <option value="" disabled selected hidden>
+          What are you looking for?
+        </option>
 
-            <option value="" disabled selected hidden>
-              What are you looking for?
-            </option>
+        <option value="Luxury Modular Kitchen">
+          Luxury Modular Kitchen
+        </option>
 
-            <option value="Luxury Modular Kitchen">
-              Luxury Modular Kitchen
-            </option>
+        <option value="Personalised Wardrobe">
+          Personalised Wardrobe
+        </option>
 
-            <option value="Personalised Wardrobe">
-              Personalised Wardrobe
-            </option>
+        <option value="Luxury Modular Kitchen &amp; Wardrobe">
+          Luxury Modular Kitchen &amp; Wardrobe
+        </option>
 
-            <option value="Luxury Modular Kitchen &amp; Wardrobe">
-              Luxury Modular Kitchen &amp; Wardrobe
-            </option>
+      </select>
 
-          </select>
+      <button class="btn" type="submit">Submit</button>
 
-          <input type="hidden" name="otp">
+      <p class="form-feedback"
+         id="formFeedback"
+         role="status"
+         aria-live="polite"></p>
 
-          <button class="btn" type="submit">
-            Submit
-          </button>
-
-          <p
-            class="form-feedback"
-            id="formFeedback"
-            role="status"
-            aria-live="polite">
-          </p>
-
-        </form>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- Footer -->
-  <footer class="foot">
-    <div class="container">
-      By appointment only · Würfel Mansion, New Delhi
-    </div>
-  </footer>
-
-
-  <!-- Enquiry Popup -->
-  <div
-    class="mdl"
-    id="tourModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="mdlTitle"
-    aria-hidden="true"
-    hidden>
-
-    <div class="mdl-box">
-
-      <!-- Close Popup -->
-      <button
-        class="mdl-x"
-        type="button"
-        data-mdl-close
-        aria-label="Close">
-
-        &times;
-
-      </button>
-
-      <h2 id="mdlTitle">
-        Some experiences are worth making time for.
-      </h2>
-
-      <p>
-        Share your details, and our team will personally
-        assist you in arranging your private visit
-        to Würfel Mansion.
-      </p>
-
-      <!-- Popup Enquiry Form -->
-      <form id="tourFormModal" method="post">
-
-        <input
-          class="form-control"
-          type="text"
-          name="name"
-          placeholder="Name"
-          aria-label="Name"
-          autocomplete="name"
-          required>
-
-        <input
-          class="form-control"
-          type="tel"
-          name="mobile"
-          inputmode="numeric"
-          placeholder="Mobile Number"
-          aria-label="Mobile Number"
-          maxlength="10"
-          pattern="[0-9]{10}"
-          autocomplete="tel"
-          required>
-
-        <input
-          class="form-control"
-          type="email"
-          name="email"
-          placeholder="Email ID"
-          aria-label="Email ID"
-          autocomplete="email"
-          required>
-
-        <select
-          class="form-control"
-          name="need"
-          aria-label="What are you looking for?"
-          required>
-
-          <option value="" disabled selected hidden>
-            What are you looking for?
-          </option>
-
-          <option value="Luxury Modular Kitchen">
-            Luxury Modular Kitchen
-          </option>
-
-          <option value="Personalised Wardrobe">
-            Personalised Wardrobe
-          </option>
-
-          <option value="Luxury Modular Kitchen &amp; Wardrobe">
-            Luxury Modular Kitchen &amp; Wardrobe
-          </option>
-
-        </select>
-
-        <input type="hidden" name="otp">
-
-        <button class="btn" type="submit">
-          Submit
-        </button>
-
-        <p
-          class="form-feedback"
-          id="modalFeedback"
-          role="status"
-          aria-live="polite">
-        </p>
-
-      </form>
-
-    </div>
+    </form>
   </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    By appointment only · Würfel Mansion, New Delhi
+  </div>
+</footer>
 
 
-  <!-- OTP Verification Popup -->
-  <div
-    class="mdl otp-mdl"
-    id="otpModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="otpTitle"
-    aria-hidden="true"
-    hidden>
+<!-- Enquiry Popup -->
 
-    <div class="mdl-box">
+<div class="mdl" id="tourModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="mdlTitle"
+     aria-hidden="true"
+     hidden>
 
-      <!-- Close OTP Popup -->
-      <button
-        class="mdl-x"
-        type="button"
-        data-otp-close
-        aria-label="Close">
+  <div class="mdl-box">
 
-        &times;
-
-      </button>
-
-      <h2 id="otpTitle">
-        Verify your mobile number
-      </h2>
-
-      <p class="otp-sub">
-        Enter the 4-digit OTP for
-        <strong data-otp-mobile></strong>
-      </p>
-
-      <!-- OTP Verification Form -->
-      <form id="otpForm" method="post">
-
-        <input
-          type="hidden"
-          name="mobile"
-          data-otp-mobile-field>
-
-        <input
-          class="otp-input"
-          type="text"
-          name="otp"
-          id="otp"
-          inputmode="numeric"
-          pattern="[0-9]{4}"
-          maxlength="4"
-          autocomplete="one-time-code"
-          placeholder="Enter OTP"
-          aria-label="4-digit OTP"
-          required>
-
-        <!-- Resend OTP and Countdown -->
-        <div class="otp-meta">
-
-          <button
-            class="otp-link"
+    <button class="mdl-x"
             type="button"
-            data-resend-otp
-            disabled>
+            data-mdl-close
+            aria-label="Close">
+      &times;
+    </button>
 
-            Resend OTP
+    <h2 id="mdlTitle">
+      Some experiences are worth making time for.
+    </h2>
 
-          </button>
+    <p>
+      Share your details, and our team will personally
+      assist you in arranging your private visit to
+      Würfel Mansion.
+    </p>
 
-          <span data-otp-timer></span>
+    <form id="tourFormModal" method="post">
 
-        </div>
+      <input class="form-control"
+             type="text"
+             name="name"
+             placeholder="Name"
+             aria-label="Name"
+             autocomplete="name"
+             required>
 
-        <!-- OTP Status Message -->
-        <p
-          class="otp-status"
-          data-otp-status
-          role="status"
-          aria-live="polite">
-        </p>
+      <input class="form-control"
+             type="tel"
+             name="mobile"
+             placeholder="Mobile Number"
+             aria-label="Mobile Number"
+             inputmode="numeric"
+             maxlength="10"
+             pattern="[0-9]{10}"
+             autocomplete="tel"
+             required>
 
-        <!-- Verify Button -->
-        <button
-          class="btn"
-          id="landingver"
-          type="submit"
-          data-otp-submit
-          disabled>
+      <input class="form-control"
+             type="email"
+             name="email"
+             placeholder="Email ID"
+             aria-label="Email ID"
+             autocomplete="email"
+             required>
 
-          Verify &amp; Submit
+      <select class="form-control"
+              name="need"
+              aria-label="What are you looking for?"
+              required>
 
-        </button>
+        <option value="" disabled selected hidden>
+          What are you looking for?
+        </option>
 
-      </form>
+        <option value="Luxury Modular Kitchen">
+          Luxury Modular Kitchen
+        </option>
 
-    </div>
+        <option value="Personalised Wardrobe">
+          Personalised Wardrobe
+        </option>
+
+        <option value="Luxury Modular Kitchen &amp; Wardrobe">
+          Luxury Modular Kitchen &amp; Wardrobe
+        </option>
+
+      </select>
+
+      <button class="btn" type="submit">Submit</button>
+
+      <p class="form-feedback"
+         id="modalFeedback"
+         role="status"
+         aria-live="polite"></p>
+
+    </form>
   </div>
+</div>
 
-
-  <!-- GSAP Animation Library -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-
-  <!-- GSAP ScrollTrigger Plugin -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-  <!-- Custom JavaScript -->
-  <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
