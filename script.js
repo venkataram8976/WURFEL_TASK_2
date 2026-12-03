@@ -359,58 +359,40 @@ function initAwardsSlider() {
 }
 
 
-// Popup controls
-
-const modalFocus = new WeakMap();
-
-function openModal(modal) {
-  if (!modal) return;
-
-  if (!modal.classList.contains("open")) {
-    modalFocus.set(modal, document.activeElement);
-  }
-
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("mdl-lock");
-
-  modal.getBoundingClientRect();
-  modal.classList.add("open");
-
-  const input = modal.querySelector(
-    "input:not([type='hidden'])"
-  );
-
-  if (input) {
-    input.focus();
-  }
-}
-
-function closeModal(modal) {
-  if (!modal) return;
-
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  modal.hidden = true;
-
-  if (!document.querySelector(".mdl.open")) {
-    document.body.classList.remove("mdl-lock");
-  }
-
-  const previous = modalFocus.get(modal);
-
-  if (previous && previous.getClientRects().length) {
-    previous.focus();
-  }
-}
-
-
 // Enquiry popup
 
 function initTourPopup() {
   const modal = document.getElementById("tourModal");
 
   if (!modal) return;
+
+  const closeButton = modal.querySelector("[data-mdl-close]");
+  let previousFocus;
+
+  function openPopup() {
+    previousFocus = document.activeElement;
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("mdl-lock");
+
+    modal.getBoundingClientRect();
+    modal.classList.add("open");
+
+    modal.querySelector("input").focus();
+  }
+
+  function closePopup() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    modal.hidden = true;
+
+    document.body.classList.remove("mdl-lock");
+
+    if (previousFocus) {
+      previousFocus.focus();
+    }
+  }
 
   let shown = false;
 
@@ -424,49 +406,40 @@ function initTourPopup() {
     setTimeout(function () {
       const form = document.getElementById("tourForm");
 
-      if (document.querySelector(".mdl.open")) return;
-
       if (form && form.contains(document.activeElement)) return;
 
-      openModal(modal);
+      openPopup();
 
       try {
         sessionStorage.setItem("tourPopupShown", "true");
       } catch (error) {
-        // Session storage is unavailable.
+        console.warn("Session storage unavailable.");
       }
     }, 7000);
   }
 
+  closeButton.addEventListener("click", closePopup);
+
   modal.addEventListener("click", function (e) {
-    if (e.target === modal || e.target.closest("[data-mdl-close]")) {
-      closeModal(modal);
+    if (e.target === modal) {
+      closePopup();
     }
   });
 
   document.addEventListener("keydown", function (e) {
-    const modals = document.querySelectorAll(".mdl.open");
-    const active = modals[modals.length - 1];
-
-    if (!active) return;
+    if (!modal.classList.contains("open")) return;
 
     if (e.key === "Escape") {
-      if (active.id === "otpModal") {
-        active.querySelector("[data-otp-close]").click();
-      } else {
-        closeModal(active);
-      }
+      closePopup();
     }
 
     if (e.key === "Tab") {
-      const elements = active.querySelectorAll(
-        "button:not([disabled]), input:not([type='hidden']):not([disabled]), select:not([disabled])"
+      const elements = modal.querySelectorAll(
+        "button:not([disabled]), input:not([disabled]), select:not([disabled])"
       );
 
       const first = elements[0];
       const last = elements[elements.length - 1];
-
-      if (!first || !last) return;
 
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
@@ -480,124 +453,16 @@ function initTourPopup() {
 }
 
 
-// Tour form and OTP
+// Enquiry form
 
 function initTourForm() {
-  const forms = document.querySelectorAll("#tourForm, #tourFormModal");
-  const modal = document.getElementById("otpModal");
-
-  if (!modal) return;
-
-  const otpForm = document.getElementById("otpForm");
-  const code = modal.querySelector(".otp-input");
-  const verify = modal.querySelector("[data-otp-submit]");
-  const resend = modal.querySelector("[data-resend-otp]");
-  const timer = modal.querySelector("[data-otp-timer]");
-  const status = modal.querySelector("[data-otp-status]");
-  const number = modal.querySelector("[data-otp-mobile]");
-
-  let currentForm = null;
-  let enquiryData = null;
-  let countdown;
-  let busy = false;
-  let seconds = 0;
-
-  function showStatus(message, type = "") {
-    status.textContent = message;
-    status.className = "otp-status " + type;
-  }
-
-  function updateButtons() {
-    verify.disabled = busy || code.value.length !== 4;
-    resend.disabled = busy || seconds > 0;
-  }
-
-  function startTimer() {
-    clearInterval(countdown);
-
-    seconds = 30;
-    timer.textContent = "Resend in " + seconds + "s";
-    updateButtons();
-
-    countdown = setInterval(function () {
-      seconds--;
-
-      if (seconds <= 0) {
-        clearInterval(countdown);
-        seconds = 0;
-        timer.textContent = "";
-      } else {
-        timer.textContent = "Resend in " + seconds + "s";
-      }
-
-      updateButtons();
-    }, 1000);
-  }
-
-  function closeOtp() {
-    if (busy) return;
-
-    clearInterval(countdown);
-    seconds = 0;
-    timer.textContent = "";
-    code.value = "";
-    enquiryData = null;
-    currentForm = null;
-
-    closeModal(modal);
-    updateButtons();
-  }
-
-  async function sendOtp(form) {
-    if (busy) return;
-
-    const mobile = form.elements["mobile"].value.trim();
-    const button = form.querySelector("button[type='submit']");
-    const feedback = form.querySelector(".form-feedback");
-
-    busy = true;
-    button.disabled = true;
-    updateButtons();
-
-    try {
-      await wurfelSendOtp(mobile);
-
-      currentForm = form;
-
-      enquiryData = Object.fromEntries(new FormData(form));
-
-      number.textContent = mobile;
-      otpForm.elements["mobile"].value = mobile;
-
-      code.value = "";
-      showStatus("");
-
-      if (feedback) {
-        feedback.textContent = "";
-      }
-
-      openModal(modal);
-      startTimer();
-
-    } catch (error) {
-      const message = error.message || "Could not send OTP.";
-
-      if (modal.classList.contains("open")) {
-        showStatus(message, "err");
-      } else if (feedback) {
-        feedback.textContent = message;
-        feedback.style.color = "#a33";
-      }
-
-    } finally {
-      busy = false;
-      button.disabled = false;
-      updateButtons();
-    }
-  }
+  const forms = document.querySelectorAll(
+    "#tourForm, #tourFormModal"
+  );
 
   forms.forEach(function (form) {
     const mobile = form.elements["mobile"];
+    const feedback = form.querySelector(".form-feedback");
 
     mobile.addEventListener("input", function () {
       mobile.value = mobile.value.replace(/\D/g, "").slice(0, 10);
@@ -608,145 +473,15 @@ function initTourForm() {
 
       if (!form.reportValidity()) return;
 
-      sendOtp(form);
-    });
-  });
-
-  code.addEventListener("input", function () {
-    code.value = code.value.replace(/\D/g, "").slice(0, 4);
-
-    showStatus("");
-    updateButtons();
-  });
-
-  otpForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    if (busy || !currentForm || !enquiryData) return;
-
-    if (code.value.length !== 4) {
-      showStatus("Please enter the 4-digit OTP.", "err");
-      return;
-    }
-
-    busy = true;
-    updateButtons();
-    showStatus("Verifying...");
-
-    try {
-      const valid = await wurfelVerifyOtp(
-        enquiryData.mobile,
-        code.value
-      );
-
-      if (!valid) {
-        showStatus("Incorrect OTP. Please try again.", "err");
-        code.value = "";
-        code.focus();
-        return;
-      }
-
-      enquiryData.otp = code.value;
-
-      await wurfelSaveEnquiry(enquiryData);
-
-      const submittedForm = currentForm;
-      const feedback = submittedForm.querySelector(".form-feedback");
-
-      busy = false;
-
-      closeOtp();
-
-      if (submittedForm.id === "tourFormModal") {
-        closeModal(document.getElementById("tourModal"));
-      }
-
-      submittedForm.reset();
+      const name = form.elements["name"].value.trim();
 
       if (feedback) {
-        feedback.textContent = "Your enquiry has been submitted successfully.";
+        feedback.textContent =
+          "Thank you, " + name +
+          ". Your details are valid. Enquiry submission is not connected yet.";
+
         feedback.style.color = "#181818";
       }
-
-      if (submittedForm.id === "tourFormModal") {
-        alert("Your enquiry has been submitted successfully.");
-      }
-
-    } catch (error) {
-      showStatus(error.message || "Verification failed.", "err");
-
-    } finally {
-      busy = false;
-      updateButtons();
-    }
+    });
   });
-
-  resend.addEventListener("click", function () {
-    if (!busy && seconds === 0 && currentForm) {
-      sendOtp(currentForm);
-    }
-  });
-
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal || e.target.closest("[data-otp-close]")) {
-      closeOtp();
-    }
-  });
-
-  updateButtons();
 }
-
-
-// PHP backend integration
-// Set API_URL to your PHP server URL.
-// GitHub Pages cannot execute PHP or send SMS OTPs.
-
-const API_URL = "";
-
-async function apiRequest(file, data) {
-  if (!API_URL) {
-    throw new Error("OTP service is not configured yet.");
-  }
-
-  const response = await fetch(API_URL + "/" + file, {
-    method: "POST",
-    body: new URLSearchParams(data)
-  });
-
-  if (!response.ok) {
-    throw new Error("Server error. Please try again.");
-  }
-
-  return response.json();
-}
-
-async function wurfelSendOtp(mobile) {
-  const result = await apiRequest("send-otp.php", {
-    mobile: mobile
-  });
-
-  if (!result.ok) {
-    throw new Error(result.message || "Could not send OTP.");
-  }
-}
-
-async function wurfelVerifyOtp(mobile, code) {
-  const result = await apiRequest("verify-otp.php", {
-    mobile: mobile,
-    otp: code
-  });
-
-  return result.ok === true;
-}
-
-async function wurfelSaveEnquiry(data) {
-  const result = await apiRequest("save-enquiry.php", data);
-
-  if (!result.ok) {
-    throw new Error(result.message || "Could not save enquiry.");
-  }
-}
-
-// The PHP server must validate all fields, enforce OTP expiry,
-// rate-limit requests and verify OTP before saving enquiries.
-// Frontend animations and popup behaviour require browser testing.
