@@ -63,7 +63,7 @@ picture {
 }
 
 .sec {
-  padding: clamp(65px, 7vw, 140px) 0;
+  padding: clamp(25px, 3vw, 60px) 0;
 }
 
 
