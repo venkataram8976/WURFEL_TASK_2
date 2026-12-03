@@ -605,6 +605,7 @@ strong {
 }
 
 
+
 /* Private Tour Form */
 
 #tour h2 {
@@ -617,8 +618,7 @@ strong {
   gap: 24px 40px;
 }
 
-.form-control,
-.otp-input {
+.form-control {
   width: 100%;
   display: block;
   padding: 18px;
@@ -631,13 +631,11 @@ strong {
   letter-spacing: 0.04em;
 }
 
-.form-control::placeholder,
-.otp-input::placeholder {
+.form-control::placeholder {
   color: #b5b5b5;
 }
 
-.form-control:focus,
-.otp-input:focus {
+.form-control:focus {
   background: var(--dark);
   color: var(--cream);
   outline: 2px solid #777;
@@ -773,74 +771,6 @@ select.form-control option {
 body.mdl-lock {
   overflow: hidden;
 }
-
-
-/* OTP Popup */
-
-.otp-mdl {
-  z-index: 110;
-}
-
-.otp-mdl .mdl-box {
-  width: min(100%, 440px);
-  text-align: center;
-}
-
-.otp-mdl h2 {
-  padding-right: 0;
-}
-
-.otp-input {
-  text-align: center;
-  font-size: 24px;
-  letter-spacing: 0.6em;
-  text-indent: 0.6em;
-}
-
-.otp-input::placeholder {
-  font-size: 15px;
-  letter-spacing: normal;
-  text-indent: 0;
-}
-
-.otp-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 16px;
-  font-size: 13px;
-}
-
-.otp-link {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--ink);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.otp-link:disabled {
-  opacity: 0.5;
-  cursor: default;
-  text-decoration: none;
-}
-
-.otp-status {
-  min-height: 20px;
-  margin: 12px 0 20px;
-  font-size: 13px;
-}
-
-.otp-status.err {
-  color: #a33;
-}
-
-.otp-status.ok {
-  color: var(--ink);
-}
-
 
 /* Tablet and Mobile */
 
