@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
   initSmoothScroll();
   initHeroVideo();
@@ -285,7 +284,6 @@ function initAwardsSlider() {
 
     dragging = true;
 
-    slider.focus({ preventScroll: true });
     slider.setPointerCapture(e.pointerId);
 
     moveSlider(e);
