@@ -87,8 +87,12 @@ h2 {
 }
 
 p {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   max-width: 36em;
+}
+
+.sp-t p:last-child {
+  margin-bottom: 0;
 }
 
 b,
@@ -245,7 +249,7 @@ strong {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(25px, 4vw, 70px);
+  gap: clamp(20px, 2.5vw, 40px);
 }
 
 .sp-t,
@@ -955,7 +959,7 @@ body.mdl-lock {
   }
 
   .sec {
-    padding: 60px 0;
+    padding: 30px 0;
   }
 
   .hero .in {
