@@ -1,372 +1,949 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Würfel Mansion™ | Würfel Amoré — Bespoke Kitchens &amp; Wardrobes</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Würfel Mansion — Private Tour</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+
+<body>
 
   <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-logo" aria-label="Würfel Mansion Home">
-        <img src="assets/wurfel-logo.jpeg" alt="Würfel Mansion™" />
-      </a>
-      <nav class="header-actions">
-        <a href="#private-tour" class="btn btn-dark btn-sm">Enquire now</a>
-      </nav>
-    </div>
+  <header class="hdr" id="hdr">
+    <a href="#top" aria-label="Würfel Mansion">
+      <img src="assets/wurfel-logo.jpeg" alt="Würfel Mansion">
+    </a>
+
+    <a class="btn" href="#tour" data-go>Enquire now</a>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-media">
+  <main id="top">
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="hero">
+
+      <!-- Background fallback image -->
+      <img
+        class="bgp"
+        id="heroBg"
+        src="assets/Luxury_Modular_kitchen_Wurfel_Amore.png"
+        alt=""
+        aria-hidden="true">
+
+      <!-- Mobile Video -->
       <video
-        id="heroVideo"
-        class="hero-video"
-        src="assets/desktop-video.mp4"
-        autoplay
+        id="heroVid"
+        class="fgv"
         muted
         loop
-        playsinline>
+        playsinline
+        preload="auto"
+        aria-label="Würfel Mansion showroom walkthrough">
+
+        <source src="assets/mobile-video.mp4" type="video/mp4">
       </video>
-      <div class="hero-overlay"></div>
-    </div>
 
-    <div class="container hero-content reveal">
-      <h1 class="hero-title">
-        SOME THINGS<br />
-        ARE MEANT TO BE<br />
-        <strong>EXPERIENCED.</strong>
-      </h1>
-      <p class="hero-subtitle">
-        An extraordinary world of design, craftsmanship and considered living.
-      </p>
-      <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
-    </div>
-  </section>
+      <!-- Desktop Video -->
+      <video
+        id="heroVidD"
+        class="dv"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-label="Würfel Mansion showroom walkthrough">
 
-  <!-- Section 2: Intro -->
-  <section class="section section-intro">
-    <div class="container grid-2col align-center">
-      <div class="text-block reveal">
-        <h2 class="section-heading">
-          FOR THOSE WHO SEE<br />
-          THINGS <strong>DIFFERENTLY.</strong>
-        </h2>
-        <p>
-          There are spaces we admire. And then there are spaces that stay with us.
-        </p>
-        <p>
-          Born from a desire to create something truly extraordinary, Würfel Amoré brings
-          together rare materials, thoughtful craftsmanship and an entirely new expression
-          of kitchens and wardrobes.
-        </p>
-        <p>
-          A world where every detail has a purpose. Every material has a story. And every
-          creation feels deeply personal.
-        </p>
-        <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
-      </div>
+        <source src="assets/desktop-video.mp4" type="video/mp4">
+      </video>
 
-      <div class="intro-gallery reveal">
-        <div class="intro-main-img">
-          <img
-            src="assets/Luxury_Modular_kitchen_Wurfel_Amore.png"
-            alt="Curved illuminated staircase and grand chandelier at Würfel Mansion"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+      <!-- Hero Content -->
+      <div class="in">
+        <div class="container">
 
-  <!-- Section 3: Crafted With Love -->
-  <section class="section section-crafted">
-    <div class="container">
-      <div class="crafted-header reveal">
-        <h2 class="section-heading">
-          CRAFTED WITH LOVE, FOR THOSE WHO SEEK<br />
-          THE EXCEPTIONAL.
-        </h2>
-        <p>
-          The Amoré Collection is an exploration of what happens when design moves beyond convention.
-        </p>
-        <p>
-          From expressive forms to extraordinary materials, each creation is an individual
-          interpretation of beauty, craftsmanship and the way we live.
-        </p>
-        <p>Designed to become a part of your story.</p>
-      </div>
+          <h1>
+            <span class="ln">
+              <span>Some things</span>
+            </span>
 
-      <div class="crafted-collage reveal">
-        <div class="collage-item item-top-left">
-          <img
-            src="assets/Premium_Modular_Kitchen.jpg"
-            alt="Dark luxury kitchen with illuminated glass island"
-          />
-        </div>
-        <div class="collage-item item-top-mid">
-          <img
-            src="assets/European_Style_Modular_Kitchen.jpg"
-            alt="Marble kitchen island with suspended black metal shelving"
-          />
-        </div>
-        <div class="collage-item item-bottom-left">
-          <img
-            src="assets/Best_Modular_Kitchen_Brands.jpg"
-            alt="Hand-carved white relief Katha kitchen island with underglow"
-          />
-        </div>
-        <div class="collage-item item-middle-tall">
-          <img
-            src="assets/German_Technology_Modular_Kitchen.jpg"
-            alt="Tall dark timber pocket doors revealing marble niche"
-          />
-        </div>
-        <div class="collage-item item-right-tall">
-          <img
-            src="assets/Luxury_Modular_Kitchen.jpg"
-            alt="Fluted marble countertop, dark cabinetry and greenery"
-          />
-        </div>
-      </div>
+            <span class="ln">
+              <span>are meant to be</span>
+            </span>
 
-      <div class="mobile-cta mt-24">
-        <a href="#private-tour" class="btn btn-dark">Request a Private Tour</a>
-      </div>
-    </div>
-  </section>
+            <span class="ln">
+              <span><b>Experienced.</b></span>
+            </span>
+          </h1>
 
-  <!-- Section 4: Materials -->
-  <section class="section section-materials">
-    <div class="container grid-2col align-center">
-      <div class="text-block reveal">
-        <h2 class="section-heading">
-          EVERY MATERIAL HAS<br />
-          A STORY TO TELL.
-        </h2>
-        <p>
-          Some stories are told through form. Others through
-          texture, craftsmanship and the smallest of details.
-        </p>
-        <p>
-          At Würfel Amoré, materials are more than finishes.
-          They are expressions of individuality, brought together
-          with an appreciation for the extraordinary.
-        </p>
-      </div>
-
-      <div class="material-showcase reveal">
-        <div class="material-frame">
-          <img
-            src="assets/Wurfel_Modular_Kitchen.jpg"
-            alt="Curated emerald stone, smoked oak, brushed brass, fluted glass and textile finishes"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Global Recognition -->
-  <section class="section section-awards">
-    <div class="container">
-      <div class="awards-stage reveal" id="awardsStage">
-        <div class="award-layer award-layer-back">
-          <img
-            src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
-            alt="Würfel Best Modular Kitchen Brand Awards"
-          />
-        </div>
-
-        <div class="award-layer award-layer-front" id="awardFrontLayer">
-          <img
-            src="assets/Wurfel_Global_award_winner.jpg"
-            alt="Good Design Award 2025 and DNA Paris Design Award 2025 Trophies"
-          />
-        </div>
-
-        <div class="awards-divider" id="awardsDivider">
-          <button type="button" class="drag-handle" aria-label="Drag left or right to compare awards">
-            Drag
-          </button>
-        </div>
-      </div>
-
-      <div class="awards-bottom-info reveal">
-        <div class="awards-bottom-left">
-          <h2 class="section-heading">GLOBAL RECOGNITION</h2>
-          <p>
-            The only Indian Modular Kitchen brand to be honoured by two of the
-            world’s most prestigious design awards.
+          <p class="lead rl">
+            An extraordinary world of design, craftsmanship
+            and considered living.
           </p>
 
-          <ul class="awards-list">
-            <li>
-              <span>Winner of</span>
-              <strong>Good Design Award 2025</strong>
-            </li>
-            <li>
-              <strong>DNA Paris Design Award 2025</strong>
-              <span>Product Design - Katha</span>
-            </li>
-          </ul>
+          <a class="btn rl" href="#tour" data-go>
+            Request a Private Tour
+          </a>
 
-          <a href="#private-tour" class="btn btn-dark mt-24">Request a Private Tour</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Section 6: Invitation -->
-  <section class="section section-invitation">
-    <div class="container grid-2col align-center">
-      <div class="text-block reveal">
-        <h2 class="section-heading">
-          AN INVITATION TO EXPERIENCE<br />
-          THE EXTRAORDINARY.
+    </section>
+
+
+    <!-- Section 2: Introduction -->
+    <section class="sec s-intro">
+      <div class="container">
+        <div class="sp">
+
+          <!-- Introduction Text -->
+          <div class="sp-t">
+
+            <h2 class="rl">
+              For those who see things <b>differently.</b>
+            </h2>
+
+            <p class="rl">
+              There are spaces we admire. And then there are
+              spaces that stay with us.
+            </p>
+
+            <p class="rl">
+              Born from a desire to create something truly
+              extraordinary, Würfel Mansion brings together
+              rare materials, thoughtful craftsmanship and
+              an entirely new expression of kitchens and wardrobes.
+            </p>
+
+            <p class="rl">
+              A world where every detail has a purpose.
+              Every material has a story. And every creation
+              feels deeply personal.
+            </p>
+
+            <a class="btn rl" href="#tour" data-go>
+              Request a Private Tour
+            </a>
+
+          </div>
+
+          <!-- Introduction Image -->
+          <div class="sp-i">
+            <div class="collage rv" id="collage">
+              <div class="zm">
+
+                <!-- Existing image retained until separate
+                     desktop and mobile images are available. -->
+                <picture>
+                  <img
+                    src="assets/Luxury_Modular_kitchen_Wurfel_Amore.png"
+                    alt="Würfel Mansion showroom interior">
+                </picture>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Section 3: Crafted With Love -->
+    <section class="sec s-craft">
+      <div class="container">
+
+        <h2 class="rl">
+          Crafted with love, for those who seek the exceptional.
         </h2>
-        <p>Würfel Amoré was never imagined as an ordinary showroom.</p>
-        <p>
-          It is a thoughtfully curated residential experience, where architecture,
-          design, craftsmanship and hospitality come together.
+
+        <p class="rl">
+          The Mansion Collection is an exploration of what
+          happens when design moves beyond convention.
         </p>
-        <p>
-          A place to explore at your own pace. To discover the unexpected. To imagine
-          what your own space could become.
+
+        <p class="rl">
+          From expressive forms to extraordinary materials,
+          each creation is an individual interpretation of
+          beauty, craftsmanship and the way we live.
         </p>
-      </div>
 
-      <div class="invitation-media reveal">
-        <img
-          src="assets/Modern_Luxury_Kitchen_Designs.jpg"
-          alt="Double-height luxury dining and kitchen pavilion"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 7: Clientele -->
-  <section class="section section-clientele">
-    <div class="container">
-      <h2 class="section-heading clientele-heading reveal">
-        <span class="underline-short">OUR</span> ESTEEMED CLIENTELE
-      </h2>
-
-      <div class="clientele-grid reveal">
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Ritesh&Genelia.jpg" alt="Ritesh and Genelia Deshmukh" />
-          </div>
-          <h3>Ritesh &amp; Genelia Deshmukh</h3>
-          <p>Actor</p>
-        </article>
-
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Sai_Palavi.jpg" alt="Sai Pallavi" />
-          </div>
-          <h3>Sai Pallavi</h3>
-          <p>Actor</p>
-        </article>
-
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Sonakshi_Sinha.jpg" alt="Sonakshi Sinha" />
-          </div>
-          <h3>Sonakshi Sinha</h3>
-          <p>Actor</p>
-        </article>
-
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Sanya_Malhotra.jpg" alt="Sanya Malhotra" />
-          </div>
-          <h3>Sanya Malhotra</h3>
-          <p>Actor</p>
-        </article>
-
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Shilpa_Shetty.jpg" alt="Shilpa Shetty" />
-          </div>
-          <h3>Shilpa Shetty</h3>
-          <p>Actor</p>
-        </article>
-
-        <article class="client-card">
-          <div class="client-photo">
-            <img src="assets/Anurag_Basu.jpg" alt="Anurag Basu" />
-          </div>
-          <h3>Anurag Basu</h3>
-          <p>Director and Screenwriter</p>
-        </article>
-      </div>
-
-      <p class="and-more reveal">and more...</p>
-    </div>
-  </section>
-
-  <!-- Section 8: Private Tour Form -->
-  <footer class="section section-form" id="private-tour">
-    <div class="container">
-      <div class="form-intro reveal">
-        <h2 class="section-heading">
-          <span class="overline-short">SOME</span> EXPERIENCES ARE<br />
-          WORTH MAKING TIME FOR.
-        </h2>
-        <p>
-          We invite you to discover Würfel Amoré through a private, thoughtfully curated viewing.
+        <p class="rl">
+          Designed to become a part of your story.
         </p>
-        <p>
-          Share your details, and our team will personally assist you in arranging your visit.
-        </p>
-      </div>
 
-      <form class="tour-form reveal" id="tourForm" novalidate>
-        <div class="form-grid">
-          <div class="form-col">
-            <input type="text" name="name" placeholder="Name" required />
-            <input type="tel" name="mobile" placeholder="Mobile Number" required />
-            <input type="email" name="email" placeholder="Email ID" required />
+        <!-- Gallery -->
+        <div class="row g-4 mosaic">
+
+          <!-- Left Gallery -->
+          <div class="col-md-5">
+            <div class="stack">
+
+              <!-- Carved Relief -->
+              <div class="rv" data-d="0,1" data-m="0">
+                <div class="zm">
+                  <img
+                    src="assets/Best_Modular_Kitchen_Brands.jpg"
+                    alt="Carved relief kitchen island"
+                    loading="lazy">
+                </div>
+
+                <span class="cap">Carved Relief</span>
+              </div>
+
+              <!-- Natural Stone -->
+              <div class="rv" data-d="1" data-m="0">
+                <div class="zm">
+                  <img
+                    src="assets/European_Style_Modular_Kitchen.jpg"
+                    alt="Kitchen island with natural stone front"
+                    loading="lazy">
+                </div>
+
+                <span class="cap">Natural Stone</span>
+              </div>
+
+              <!-- Glass and Light -->
+              <div class="rv" data-d="0" data-m="0">
+                <div class="zm">
+                  <img
+                    src="assets/Premium_Modular_Kitchen.jpg"
+                    alt="Dark kitchen with glass-fronted island"
+                    loading="lazy">
+                </div>
+
+                <span class="cap">Glass &amp; Light</span>
+              </div>
+
+              <!-- Wardrobes: Desktop Only -->
+              <div class="rv d-only" data-d="2" data-m="0">
+                <div class="zm">
+                  <img
+                    src="assets/German_Technology_Modular_Kitchen.jpg"
+                    alt="Dark oak wardrobe doors opening onto marble"
+                    loading="lazy">
+                </div>
+
+                <span class="cap">Wardrobes</span>
+              </div>
+
+            </div>
           </div>
 
-          <div class="form-col">
-            <select name="interest" required>
-              <option value="" disabled selected>What are you looking for?</option>
-              <option value="Modular Kitchen">Bespoke Modular Kitchen</option>
-              <option value="Wardrobes">Luxury Wardrobes &amp; Walk-in Closets</option>
-              <option value="Full Residence">Complete Residence Interior</option>
-            </select>
+          <!-- Right Gallery -->
+          <div class="col-md-7">
+            <div class="rv tall" data-d="3" data-m="1">
+              <div class="zm">
+                <img
+                  src="assets/Luxury_Modular_Kitchen.jpg"
+                  alt="Marble backsplash and dark oak cabinetry"
+                  loading="lazy">
+              </div>
 
-            <select name="budget" required>
-              <option value="" disabled selected>Budget</option>
-              <option value="25L - 50L">₹25 Lakhs – ₹50 Lakhs</option>
-              <option value="50L - 1Cr">₹50 Lakhs – ₹1 Crore</option>
-              <option value="1Cr+">₹1 Crore &amp; Above</option>
-            </select>
-
-            <button type="submit" class="btn btn-dark btn-submit">
-              REQUEST A PRIVATE TOUR
-            </button>
+              <span class="cap">Marble &amp; Oak</span>
+            </div>
           </div>
+
         </div>
 
-        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
-      </form>
+        <!-- Mobile CTA -->
+        <div class="mob-only">
+          <a class="btn rl" href="#tour" data-go>
+            Request a Private Tour
+          </a>
+        </div>
 
-      <p class="footer-note">By appointment only &middot; Würfel Amoré, New Delhi</p>
+      </div>
+    </section>
+
+
+    <!-- Section 4: Materials -->
+    <section class="sec s-mat">
+      <div class="container">
+        <div class="sp">
+
+          <!-- Materials Text -->
+          <div class="sp-t">
+
+            <h2 class="rl">
+              Every material has a story to tell.
+            </h2>
+
+            <p class="rl">
+              Some stories are told through form. Others through
+              texture, craftsmanship and the smallest of details.
+            </p>
+
+            <p class="rl">
+              At Würfel Mansion, materials are more than finishes.
+              They are expressions of individuality, brought
+              together with an appreciation for the extraordinary.
+            </p>
+
+          </div>
+
+          <!-- Materials Image -->
+          <div class="sp-i">
+            <div class="rv">
+              <div class="zm">
+
+                <img
+                  src="assets/Wurfel_Modular_Kitchen.jpg"
+                  alt="Stone, oak, brass, glass and linen material samples"
+                  loading="lazy">
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Section 5: Awards Comparison Slider -->
+    <section class="sec s-awards">
+      <div class="container">
+        <div class="aw-wrap">
+
+          <!-- Draggable Awards Slider -->
+          <div
+            class="award"
+            id="cmp"
+            role="slider"
+            tabindex="0"
+            aria-label="Drag to compare awards"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="55"
+            aria-orientation="horizontal">
+
+            <!-- Background Award Layer -->
+            <div class="lay cmp-b">
+
+              <img
+                src="assets/Wurfel_Best_Modular_Kitchen_Brand.jpg"
+                alt="Best Modular Kitchen Brand trophies"
+                loading="lazy"
+                draggable="false">
+
+              <div class="tx">
+
+                <h2>Best Modular Kitchen Brand</h2>
+
+                <p>
+                  Recognised for leadership in modular kitchens.
+                </p>
+
+              </div>
+
+            </div>
+
+            <!-- Foreground Award Layer -->
+            <div class="lay cmp-a" id="cmpA">
+
+              <img
+                src="assets/Wurfel_Global_award_winner.jpg"
+                alt="Good Design Award and DNA Paris Design Awards trophies"
+                loading="lazy"
+                draggable="false">
+
+              <div class="tx">
+
+                <h2>Global Recognition</h2>
+
+                <p>
+                  The only Indian Modular Kitchen brand to be
+                  honoured by two of the world’s most prestigious
+                  design awards.
+                </p>
+
+                <div class="stat">
+                  Winner of<br>
+                  <b>Good Design Award 2025</b>
+                </div>
+
+                <div class="stat">
+                  <b>DNA Paris Design Award 2025</b><br>
+                  Product Design - Katha
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Drag Handle -->
+            <div class="cmp-h" id="cmpH" aria-hidden="true">
+              <span class="hit"></span>
+              <i>Drag</i>
+            </div>
+
+          </div>
+
+          <!-- Global Recognition Description -->
+          <div class="awtx on" id="awA">
+
+            <h2>Global Recognition</h2>
+
+            <p>
+              The only Indian Modular Kitchen brand to be
+              honoured by two of the world’s most prestigious
+              design awards.
+            </p>
+
+            <div class="stat">
+              Winner of<br>
+              <b>Good Design Award 2025</b>
+            </div>
+
+            <div class="stat">
+              <b>DNA Paris Design Award 2025</b><br>
+              Product Design - Katha
+            </div>
+
+          </div>
+
+          <!-- Best Modular Kitchen Description -->
+          <div class="awtx" id="awB">
+
+            <h2>Best Modular Kitchen Brand</h2>
+
+            <p>
+              Recognised for leadership in modular kitchens.
+            </p>
+
+          </div>
+
+          <!-- Awards CTA -->
+          <div class="aw-cta">
+            <a class="btn rl" href="#tour" data-go>
+              Request a Private Tour
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Section 6: Invitation -->
+    <section class="sec s-inv">
+      <div class="container">
+        <div class="sp">
+
+          <!-- Invitation Text -->
+          <div class="sp-t">
+
+            <h2 class="rl">
+              An invitation to experience<br class="dbr">
+              the extraordinary.
+            </h2>
+
+            <p class="rl">
+              Würfel Mansion was never imagined as an
+              ordinary showroom.
+            </p>
+
+            <p class="rl">
+              It is a thoughtfully curated residential
+              experience, where architecture, design,
+              craftsmanship and hospitality come together.
+            </p>
+
+            <p class="rl">
+              A place to explore at your own pace.
+              To discover the unexpected. To imagine
+              what your own space could become.
+            </p>
+
+          </div>
+
+          <!-- Invitation Image -->
+          <div class="sp-i">
+            <div class="rv">
+              <div class="zm">
+
+                <img
+                  class="gs"
+                  src="assets/Modern_Luxury_Kitchen_Designs.jpg"
+                  alt="Double-height luxury dining and kitchen pavilion"
+                  loading="lazy">
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Section 7: Clientele -->
+    <section class="sec cl">
+      <div class="container">
+
+        <h2 class="rl">
+          Our esteemed clientele
+        </h2>
+
+        <div class="rule"></div>
+
+        <div class="row g-4">
+
+          <!-- Client 1 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Ritesh&amp;Genelia.jpg"
+                  alt="Ritesh and Genelia Deshmukh"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Ritesh &amp; Genelia Deshmukh<br>
+                Actor
+              </figcaption>
+
+            </figure>
+          </div>
+
+          <!-- Client 2 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Sai_Palavi.jpg"
+                  alt="Sai Pallavi"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Sai Pallavi<br>
+                Actor
+              </figcaption>
+
+            </figure>
+          </div>
+
+          <!-- Client 3 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Sonakshi_Sinha.jpg"
+                  alt="Sonakshi Sinha"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Sonakshi Sinha<br>
+                Actor
+              </figcaption>
+
+            </figure>
+          </div>
+
+          <!-- Client 4 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Sanya_Malhotra.jpg"
+                  alt="Sanya Malhotra"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Sanya Malhotra<br>
+                Actor
+              </figcaption>
+
+            </figure>
+          </div>
+
+          <!-- Client 5 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Shilpa_Shetty.jpg"
+                  alt="Shilpa Shetty"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Shilpa Shetty<br>
+                Actor
+              </figcaption>
+
+            </figure>
+          </div>
+
+          <!-- Client 6 -->
+          <div class="col-6 col-md-4">
+            <figure>
+
+              <div class="ph">
+                <img
+                  src="assets/Anurag_Basu.jpg"
+                  alt="Anurag Basu"
+                  loading="lazy">
+              </div>
+
+              <figcaption>
+                Anurag Basu<br>
+                Director and Screenwriter
+              </figcaption>
+
+            </figure>
+          </div>
+
+        </div>
+
+        <p class="rl">and more…</p>
+
+      </div>
+    </section>
+
+
+    <!-- Section 8: Private Tour Form -->
+    <section class="sec s-tour" id="tour">
+      <div class="container">
+
+        <div class="rule"></div>
+
+        <h2 class="rl">
+          Some experiences are worth making time for.
+        </h2>
+
+        <p class="rl">
+          We invite you to discover Würfel Mansion through
+          a private, thoughtfully curated viewing.
+        </p>
+
+        <p class="rl">
+          Share your details, and our team will personally
+          assist you in arranging your visit.
+        </p>
+
+        <!-- Footer Enquiry Form -->
+        <form
+          class="form rl"
+          id="tourForm"
+          method="post">
+
+          <input
+            class="form-control"
+            type="text"
+            name="name"
+            placeholder="Name"
+            aria-label="Name"
+            autocomplete="name"
+            required>
+
+          <input
+            class="form-control"
+            type="tel"
+            name="mobile"
+            inputmode="numeric"
+            placeholder="Mobile Number"
+            aria-label="Mobile Number"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            autocomplete="tel"
+            required>
+
+          <input
+            class="form-control"
+            type="email"
+            name="email"
+            placeholder="Email ID"
+            aria-label="Email ID"
+            autocomplete="email"
+            required>
+
+          <select
+            class="form-control"
+            name="need"
+            aria-label="What are you looking for?"
+            required>
+
+            <option value="" disabled selected hidden>
+              What are you looking for?
+            </option>
+
+            <option value="Luxury Modular Kitchen">
+              Luxury Modular Kitchen
+            </option>
+
+            <option value="Personalised Wardrobe">
+              Personalised Wardrobe
+            </option>
+
+            <option value="Luxury Modular Kitchen &amp; Wardrobe">
+              Luxury Modular Kitchen &amp; Wardrobe
+            </option>
+
+          </select>
+
+          <input type="hidden" name="otp">
+
+          <button class="btn" type="submit">
+            Submit
+          </button>
+
+          <p
+            class="form-feedback"
+            id="formFeedback"
+            role="status"
+            aria-live="polite">
+          </p>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="container">
+      By appointment only · Würfel Mansion, New Delhi
     </div>
   </footer>
 
+
+  <!-- Enquiry Popup -->
+  <div
+    class="mdl"
+    id="tourModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mdlTitle"
+    aria-hidden="true"
+    hidden>
+
+    <div class="mdl-box">
+
+      <!-- Close Popup -->
+      <button
+        class="mdl-x"
+        type="button"
+        data-mdl-close
+        aria-label="Close">
+
+        &times;
+
+      </button>
+
+      <h2 id="mdlTitle">
+        Some experiences are worth making time for.
+      </h2>
+
+      <p>
+        Share your details, and our team will personally
+        assist you in arranging your private visit
+        to Würfel Mansion.
+      </p>
+
+      <!-- Popup Enquiry Form -->
+      <form id="tourFormModal" method="post">
+
+        <input
+          class="form-control"
+          type="text"
+          name="name"
+          placeholder="Name"
+          aria-label="Name"
+          autocomplete="name"
+          required>
+
+        <input
+          class="form-control"
+          type="tel"
+          name="mobile"
+          inputmode="numeric"
+          placeholder="Mobile Number"
+          aria-label="Mobile Number"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          autocomplete="tel"
+          required>
+
+        <input
+          class="form-control"
+          type="email"
+          name="email"
+          placeholder="Email ID"
+          aria-label="Email ID"
+          autocomplete="email"
+          required>
+
+        <select
+          class="form-control"
+          name="need"
+          aria-label="What are you looking for?"
+          required>
+
+          <option value="" disabled selected hidden>
+            What are you looking for?
+          </option>
+
+          <option value="Luxury Modular Kitchen">
+            Luxury Modular Kitchen
+          </option>
+
+          <option value="Personalised Wardrobe">
+            Personalised Wardrobe
+          </option>
+
+          <option value="Luxury Modular Kitchen &amp; Wardrobe">
+            Luxury Modular Kitchen &amp; Wardrobe
+          </option>
+
+        </select>
+
+        <input type="hidden" name="otp">
+
+        <button class="btn" type="submit">
+          Submit
+        </button>
+
+        <p
+          class="form-feedback"
+          id="modalFeedback"
+          role="status"
+          aria-live="polite">
+        </p>
+
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- OTP Verification Popup -->
+  <div
+    class="mdl otp-mdl"
+    id="otpModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="otpTitle"
+    aria-hidden="true"
+    hidden>
+
+    <div class="mdl-box">
+
+      <!-- Close OTP Popup -->
+      <button
+        class="mdl-x"
+        type="button"
+        data-otp-close
+        aria-label="Close">
+
+        &times;
+
+      </button>
+
+      <h2 id="otpTitle">
+        Verify your mobile number
+      </h2>
+
+      <p class="otp-sub">
+        Enter the 4-digit OTP for
+        <strong data-otp-mobile></strong>
+      </p>
+
+      <!-- OTP Verification Form -->
+      <form id="otpForm" method="post">
+
+        <input
+          type="hidden"
+          name="mobile"
+          data-otp-mobile-field>
+
+        <input
+          class="otp-input"
+          type="text"
+          name="otp"
+          id="otp"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          autocomplete="one-time-code"
+          placeholder="Enter OTP"
+          aria-label="4-digit OTP"
+          required>
+
+        <!-- Resend OTP and Countdown -->
+        <div class="otp-meta">
+
+          <button
+            class="otp-link"
+            type="button"
+            data-resend-otp
+            disabled>
+
+            Resend OTP
+
+          </button>
+
+          <span data-otp-timer></span>
+
+        </div>
+
+        <!-- OTP Status Message -->
+        <p
+          class="otp-status"
+          data-otp-status
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <!-- Verify Button -->
+        <button
+          class="btn"
+          id="landingver"
+          type="submit"
+          data-otp-submit
+          disabled>
+
+          Verify &amp; Submit
+
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <!-- GSAP ScrollTrigger Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Custom JavaScript -->
   <script src="script.js"></script>
+
 </body>
 </html>
