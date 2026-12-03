@@ -63,7 +63,7 @@ picture {
 }
 
 .sec {
-  padding: clamp(25px, 3vw, 60px) 0;
+  padding: clamp(35px, 3vw, 60px) 0;
 }
 
 
@@ -979,7 +979,7 @@ body.mdl-lock {
   }
 
   .sec {
-    padding: 30px 0;
+    padding: 40px 0;
   }
 
   .hero .in {
