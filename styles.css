@@ -444,6 +444,23 @@ strong {
   touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;
+  border: none;
+  box-shadow: none;
+}
+
+.award:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.award:focus-visible {
+  outline: 2px solid #181818;
+  outline-offset: 4px;
+}
+
+.award .lay,
+.award .lay img {
+  border: none;
+  box-shadow: none;
 }
 
 .award:active {
